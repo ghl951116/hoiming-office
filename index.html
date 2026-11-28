@@ -1768,45 +1768,6 @@ function shiftMonth(delta) {
   if (calMonth > 12) { calMonth = 1; calYear++; }
   if (calMonth < 1) { calMonth = 12; calYear--; }
 
-  function toggleCareStats() {
-    const panel = document.getElementById('careStatsPanel');
-    if (panel.style.display === 'none') {
-      renderCareStats();
-      panel.style.display = 'block';
-    } else {
-      panel.style.display = 'none';
-    }
-  }
-
-  function renderCareStats() {
-    const now = new Date();
-    const sixAgo = new Date(now.getFullYear(), now.getMonth() - 6, now.getDate());
-    const fromIso = sixAgo.getFullYear() + '-' + String(sixAgo.getMonth()+1).padStart(2,'0') + '-' + String(sixAgo.getDate()).padStart(2,'0');
-    const toIso = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
-    const cats = [
-      { label: '💅 네일', kws: ['네일'] },
-      { label: '✨ 속눈썹펌', kws: ['속눈썹'] },
-      { label: '💇‍♀️ 미용실', kws: ['미용실', '헤어', '염색', '커트', '클리닉'] },
-      { label: '🫧 세신', kws: ['세신'] },
-      { label: '🪄 마법', kws: ['마법'] }
-    ];
-    const body = document.getElementById('careStatsBody');
-    body.innerHTML = cats.map(c => {
-      const hits = gcalEvents.filter(e => e.date >= fromIso && e.date <= toIso && c.kws.some(k => e.title.includes(k)))
-        .sort((a, b) => b.date.localeCompare(a.date));
-      const rows = hits.length
-        ? hits.map(e => {
-            const dow = ['일','월','화','수','목','금','토'][new Date(e.date + 'T00:00:00').getDay()];
-            return `<div style="font-size:12px; color:var(--muted); margin-top:4px;">· ${e.date.slice(5).replace('-','/')} (${dow}) — ${e.title}</div>`;
-          }).join('')
-        : '<div style="font-size:12px; color:var(--muted); margin-top:4px;">· 최근 6개월 일정 없음</div>';
-      return `<div class="item-row" style="align-items:flex-start;">
-        <div><strong>${c.label}</strong>${rows}</div>
-        <span class="pill-tag">${hits.length}회</span>
-      </div>`;
-    }).join('');
-  }
-
   renderCalendar();
 }
 
@@ -1857,6 +1818,45 @@ function renderCalendar() {
   }
 }
 renderCalendar();
+
+  function toggleCareStats() {
+    const panel = document.getElementById('careStatsPanel');
+    if (panel.style.display === 'none') {
+      renderCareStats();
+      panel.style.display = 'block';
+    } else {
+      panel.style.display = 'none';
+    }
+  }
+
+  function renderCareStats() {
+    const now = new Date();
+    const sixAgo = new Date(now.getFullYear(), now.getMonth() - 6, now.getDate());
+    const fromIso = sixAgo.getFullYear() + '-' + String(sixAgo.getMonth()+1).padStart(2,'0') + '-' + String(sixAgo.getDate()).padStart(2,'0');
+    const toIso = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+    const cats = [
+      { label: '💅 네일', kws: ['네일'] },
+      { label: '✨ 속눈썹펌', kws: ['속눈썹'] },
+      { label: '💇‍♀️ 미용실', kws: ['미용실', '헤어', '염색', '커트', '클리닉'] },
+      { label: '🫧 세신', kws: ['세신'] },
+      { label: '🪄 마법', kws: ['마법'] }
+    ];
+    const body = document.getElementById('careStatsBody');
+    body.innerHTML = cats.map(c => {
+      const hits = gcalEvents.filter(e => e.date >= fromIso && e.date <= toIso && c.kws.some(k => e.title.includes(k)))
+        .sort((a, b) => b.date.localeCompare(a.date));
+      const rows = hits.length
+        ? hits.map(e => {
+            const dow = ['일','월','화','수','목','금','토'][new Date(e.date + 'T00:00:00').getDay()];
+            return `<div style="font-size:12px; color:var(--muted); margin-top:4px;">· ${e.date.slice(5).replace('-','/')} (${dow}) — ${e.title}</div>`;
+          }).join('')
+        : '<div style="font-size:12px; color:var(--muted); margin-top:4px;">· 최근 6개월 일정 없음</div>';
+      return `<div class="item-row" style="align-items:flex-start;">
+        <div><strong>${c.label}</strong>${rows}</div>
+        <span class="pill-tag">${hits.length}회</span>
+      </div>`;
+    }).join('');
+  }
 
 </script>
 </body>
