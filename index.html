@@ -360,8 +360,15 @@
     <div class="section-sub">ghl951116@gmail.com · 캘린더 + My Tasks 실시간 기준</div>
     <div class="kpi-row">
       <div class="kpi-box"><div class="kpi-num">D-1</div><div class="kpi-lbl">11/30 한국어 공부</div></div>
-      <div class="kpi-box"><div class="kpi-num">D-21</div><div class="kpi-lbl">12/20 한국어 시험</div></div>
+      <div class="kpi-box" onclick="toggleBirthdays()" style="cursor:pointer; border:1.5px solid #dccbb3;"><div class="kpi-num">생일</div><div class="kpi-lbl">가족·소중한 날 ▾</div></div>
       <div class="kpi-box" onclick="toggleCareStats()" style="cursor:pointer; border:1.5px solid #dccbb3;"><div class="kpi-num">자기관리</div><div class="kpi-lbl">네일·속눈썹·미용실·세신·마법 ▾</div></div>
+    </div>
+    <div class="card-box" id="birthdayPanel" style="display:none; margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong style="font-size:14px;">🎂 생일 · 생신 전체 (년도 제한 없음)</strong>
+        <button class="chip-btn" onclick="toggleBirthdays()" style="padding:4px 10px;">닫기</button>
+      </div>
+      <div id="birthdayBody" style="max-height:320px; overflow-y:auto;"></div>
     </div>
     <div class="card-box" id="careStatsPanel" style="display:none; margin-bottom:12px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -1860,6 +1867,242 @@ function renderCalendar() {
   }
 }
 renderCalendar();
+
+  
+  const allBirthdays = [
+  {
+    "date": "2015-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2016-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2017-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2018-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2019-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2020-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2021-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2022-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2023-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2024-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2025-01-04",
+    "title": "엄마 생신 (음력 12/05)",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2025-11-07",
+    "title": "상밍의 생일",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2025-11-13",
+    "title": "아빠 생신 (음력 9/24)",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2025-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2026-01-23",
+    "title": "엄마 생신 (음력 12/05)",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2026-11-03",
+    "title": "아빠 생신 (음력 9/24)",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2026-11-07",
+    "title": "상밍의 생일",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2026-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2027-01-12",
+    "title": "엄마 생신 (음력 12/05)",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2027-03-23",
+    "title": "뽐 생일",
+    "sub": "Google My Tasks"
+  },
+  {
+    "date": "2027-10-23",
+    "title": "아빠 생신 (음력 9/24)",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2027-11-07",
+    "title": "상밍의 생일",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2027-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2028-01-01",
+    "title": "엄마 생신 (음력 12/05)",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2028-11-07",
+    "title": "상밍의 생일",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2028-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2029-11-07",
+    "title": "상밍의 생일",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2029-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2030-11-07",
+    "title": "상밍의 생일",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2030-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2031-11-07",
+    "title": "상밍의 생일",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2031-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2032-11-07",
+    "title": "상밍의 생일",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2032-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2033-11-07",
+    "title": "상밍의 생일",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2033-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2034-11-07",
+    "title": "상밍의 생일",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2034-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2035-11-07",
+    "title": "상밍의 생일",
+    "sub": "Google 캘린더"
+  },
+  {
+    "date": "2035-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더"
+  }
+];
+
+  function toggleBirthdays() {
+    const panel = document.getElementById('birthdayPanel');
+    const care = document.getElementById('careStatsPanel');
+    if (panel.style.display === 'none') {
+      if (care) care.style.display = 'none';
+      renderBirthdays();
+      panel.style.display = 'block';
+    } else {
+      panel.style.display = 'none';
+    }
+  }
+
+  function renderBirthdays() {
+    const now = new Date();
+    const todayIso = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+    const upcoming = allBirthdays.filter(b => b.date >= todayIso);
+    const past = allBirthdays.filter(b => b.date < todayIso).reverse();
+    const ordered = upcoming.concat(past);
+    document.getElementById('birthdayBody').innerHTML = ordered.map(b => {
+      const d1 = new Date(b.date + 'T00:00:00');
+      const d0 = new Date(todayIso + 'T00:00:00');
+      const diff = Math.round((d1 - d0) / 86400000);
+      const dow = ['일','월','화','수','목','금','토'][d1.getDay()];
+      const badge = diff === 0 ? 'D-DAY' : (diff > 0 ? 'D-' + diff : '지남');
+      const badgeStyle = diff >= 0 && diff <= 30 ? 'background:#ffe4e6; color:var(--red);' : '';
+      return `<div class="item-row">
+        <div><strong>${b.date} (${dow}) · ${b.title}</strong><div class="item-sub">${b.sub}</div></div>
+        <span class="pill-tag" style="${badgeStyle}">${badge}</span>
+      </div>`;
+    }).join('');
+  }
 
   function toggleCareStats() {
     const panel = document.getElementById('careStatsPanel');
