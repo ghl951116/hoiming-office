@@ -146,7 +146,23 @@
     transition: transform .15s ease;
   }
   .team-label:hover { transform: translate(-50%, -100%) scale(1.06); }
-  .team-label .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
+  .team-label .dot {
+    position: relative; width: 7px; height: 7px; border-radius: 50%; background: #22c55e;
+  }
+  .motion-on .team-label .dot { animation: softBreath 2.4s ease-in-out infinite; }
+  .motion-on .team-label .dot::after {
+    content: ''; position: absolute; inset: -3px; border-radius: 50%;
+    border: 1.5px solid rgba(34, 197, 94, 0.55);
+    animation: softHalo 2.4s ease-out infinite;
+  }
+  @keyframes softBreath {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(0.92); }
+  }
+  @keyframes softHalo {
+    0% { transform: scale(0.75); opacity: 0.75; }
+    100% { transform: scale(1.9); opacity: 0; }
+  }
 
     .paws {
     position: absolute; transform: translate(-50%, -50%);
