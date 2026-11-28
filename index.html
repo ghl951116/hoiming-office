@@ -148,6 +148,32 @@
   .team-label:hover { transform: translate(-50%, -100%) scale(1.06); }
   .team-label .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
 
+    .typing-badge {
+    position: absolute; transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.92); color: #7c5c3e;
+    border: 1px solid #e6e0d8;
+    border-radius: 999px; padding: 2px 6px;
+    font-size: 9px; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 2px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.10);
+    pointer-events: none;
+    opacity: 0; transition: opacity .2s ease;
+  }
+  .motion-on .typing-badge { opacity: 1; }
+  .typing-dot {
+    width: 3.5px; height: 3.5px; border-radius: 50%; background: #7c5c3e;
+    display: inline-block;
+  }
+  .motion-on .typing-dot { animation: typeBounce 0.9s infinite ease-in-out; }
+  .motion-on .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+  .motion-on .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+  .motion-on .typing-badge.t2 .typing-dot { animation-duration: 0.75s; }
+  .motion-on .typing-badge.t3 .typing-dot { animation-duration: 1.05s; }
+  @keyframes typeBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+    30% { transform: translateY(-3px); opacity: 1; }
+  }
+
   .map-hint { font-size: 11px; color: var(--muted); margin-bottom: 16px; padding-left: 2px; }
   .sub-heading { font-size: 15px; font-weight: 800; margin-bottom: 8px; }
   .room-list { display: flex; flex-direction: column; gap: 8px; }
@@ -244,6 +270,11 @@
       <button class="team-label" style="left:30%; top:47%;" onclick="openRoom('schedule')"><span class="dot"></span>📅 스케줄팀</button>
       <button class="team-label" style="left:49%; top:37%;" onclick="openRoom('mailing')"><span class="dot"></span>✉️ 메일링팀</button>
       <button class="team-label" style="left:73%; top:20%;" onclick="openRoom('boss')"><span class="dot"></span>대표 호이밍</button>
+      <div class="typing-badge" style="left:69%; top:31%;"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>
+      <div class="typing-badge t2" style="left:38%; top:56%;"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>
+      <div class="typing-badge t3" style="left:48%; top:46%;"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>
+      <div class="typing-badge t2" style="left:45%; top:61%;"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>
+      <div class="typing-badge" style="left:56%; top:50%;"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>
     </div>
     <div class="map-hint">라벨을 탭하면 스케줄팀 또는 메일링팀 상세 현황이 열립니다</div>
 
