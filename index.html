@@ -148,30 +148,24 @@
   .team-label:hover { transform: translate(-50%, -100%) scale(1.06); }
   .team-label .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
 
-    .typing-badge {
+    .paws {
     position: absolute; transform: translate(-50%, -50%);
-    background: rgba(255, 255, 255, 0.92); color: #7c5c3e;
-    border: 1px solid #e6e0d8;
-    border-radius: 999px; padding: 2px 6px;
-    font-size: 9px; font-weight: 800;
-    display: inline-flex; align-items: center; gap: 2px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.10);
-    pointer-events: none;
-    opacity: 0; transition: opacity .2s ease;
+    display: inline-flex; align-items: center; gap: 3px;
+    pointer-events: none; opacity: 0; transition: opacity .2s ease;
   }
-  .motion-on .typing-badge { opacity: 1; }
-  .typing-dot {
-    width: 3.5px; height: 3.5px; border-radius: 50%; background: #7c5c3e;
-    display: inline-block;
+  .motion-on .paws { opacity: 1; }
+  .paw {
+    width: 7px; height: 6px; border-radius: 50%;
+    border: 1px solid rgba(44,38,32,0.18);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.14);
   }
-  .motion-on .typing-dot { animation: typeBounce 0.9s infinite ease-in-out; }
-  .motion-on .typing-dot:nth-child(2) { animation-delay: 0.15s; }
-  .motion-on .typing-dot:nth-child(3) { animation-delay: 0.3s; }
-  .motion-on .typing-badge.t2 .typing-dot { animation-duration: 0.75s; }
-  .motion-on .typing-badge.t3 .typing-dot { animation-duration: 1.05s; }
-  @keyframes typeBounce {
-    0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
-    30% { transform: translateY(-3px); opacity: 1; }
+  .motion-on .paw.l { animation: pawTap 0.38s infinite alternate ease-in-out; }
+  .motion-on .paw.r { animation: pawTap 0.38s 0.19s infinite alternate ease-in-out; }
+  .motion-on .paws.s2 .paw.l { animation-duration: 0.33s; }
+  .motion-on .paws.s2 .paw.r { animation-duration: 0.33s; animation-delay: 0.16s; }
+  @keyframes pawTap {
+    0% { transform: translateY(0px) scale(1); }
+    100% { transform: translateY(-2.8px) scale(1.06); }
   }
 
   .map-hint { font-size: 11px; color: var(--muted); margin-bottom: 16px; padding-left: 2px; }
@@ -270,11 +264,11 @@
       <button class="team-label" style="left:30%; top:47%;" onclick="openRoom('schedule')"><span class="dot"></span>📅 스케줄팀</button>
       <button class="team-label" style="left:49%; top:37%;" onclick="openRoom('mailing')"><span class="dot"></span>✉️ 메일링팀</button>
       <button class="team-label" style="left:73%; top:20%;" onclick="openRoom('boss')"><span class="dot"></span>대표 호이밍</button>
-      <div class="typing-badge" style="left:69%; top:31%;"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>
-      <div class="typing-badge t2" style="left:38%; top:56%;"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>
-      <div class="typing-badge t3" style="left:48%; top:46%;"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>
-      <div class="typing-badge t2" style="left:45%; top:61%;"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>
-      <div class="typing-badge" style="left:56%; top:50%;"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>
+      <div class="paws" style="left:68.5%; top:31.5%;"><span class="paw l" style="background:#f3e1bd;"></span><span class="paw r" style="background:#f3e1bd;"></span></div>
+      <div class="paws s2" style="left:36.5%; top:56.5%;"><span class="paw l" style="background:#efe0bd;"></span><span class="paw r" style="background:#efe0bd;"></span></div>
+      <div class="paws" style="left:46.5%; top:46.5%;"><span class="paw l" style="background:#f5f2ed;"></span><span class="paw r" style="background:#f5f2ed;"></span></div>
+      <div class="paws s2" style="left:44.5%; top:60.5%;"><span class="paw l" style="background:#a96c3e;"></span><span class="paw r" style="background:#a96c3e;"></span></div>
+      <div class="paws" style="left:55.5%; top:50.5%;"><span class="paw l" style="background:#cfa97e;"></span><span class="paw r" style="background:#cfa97e;"></span></div>
     </div>
     <div class="map-hint">라벨을 탭하면 스케줄팀 또는 메일링팀 상세 현황이 열립니다</div>
 
