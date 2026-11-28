@@ -1796,6 +1796,7 @@ function renderCalendar() {
     const todayIso = nowKst.getFullYear() + '-' + String(nowKst.getMonth()+1).padStart(2,'0') + '-' + String(nowKst.getDate()).padStart(2,'0');
     document.getElementById('calEventList').innerHTML = monthEvts.map(e => {
       const mmdd = e.date.slice(5).replace('-', '/');
+      const dow = ['일','월','화','수','목','금','토'][new Date(e.date + 'T00:00:00').getDay()];
       const isOverdue = (e.sub === 'Google My Tasks' && e.tag === '예정' && e.date < todayIso);
       const isHol = (e.kind === 'holiday');
       const titleStyle = isHol ? ' style="color:var(--red);"' : '';
@@ -1804,7 +1805,7 @@ function renderCalendar() {
         : isHol
         ? `<span class="pill-tag" style="background:#ffe4e6; color:var(--red);">${e.tag}</span>`
         : `<span class="pill-tag">${e.tag}</span>`;
-      return `<div class="item-row"><div><strong${titleStyle}>${mmdd} · ${e.title}</strong><div class="item-sub">${e.sub}</div></div>${tagHtml}</div>`;
+      return `<div class="item-row"><div><strong${titleStyle}>${mmdd} (${dow}) · ${e.title}</strong><div class="item-sub">${e.sub}</div></div>${tagHtml}</div>`;
     }).join('');
   }
 }
