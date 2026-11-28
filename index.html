@@ -470,29 +470,447 @@ updateClock();
 setInterval(updateClock, 30000);
 
 const gcalEvents = [
-  { date: '2026-10-01', title: '국군의날', sub: '기념일', tag: '휴일', kind: 'holiday' },
-  { date: '2026-10-03', title: '개천절', sub: '공휴일', tag: '휴일', kind: 'holiday' },
-  { date: '2026-10-05', title: '쉬는 날 개천절', sub: '대체공휴일', tag: '휴일', kind: 'holiday' },
-  { date: '2026-10-09', title: '한글날', sub: '공휴일', tag: '휴일', kind: 'holiday' },
-  { date: '2026-11-03', title: '아빠의 생일', sub: 'Google 캘린더', tag: '생일', kind: 'main' },
-  { date: '2026-11-07', title: '상밍의 생일', sub: 'Google 캘린더', tag: '생일', kind: 'main' },
-  { date: '2026-11-16', title: '생일 축하합니다!', sub: 'Google 캘린더', tag: '생일', kind: 'main' },
-  { date: '2026-11-30', title: '한국어 공부 시작하기 ~', sub: 'Google My Tasks', tag: 'D-1', kind: 'main' },
-  { date: '2026-12-02', title: '6:30 콘진원 트레바리', sub: 'Google My Tasks', tag: '일정', kind: 'main' },
-  { date: '2026-12-04', title: '7:30 재즈 공연', sub: 'Google My Tasks', tag: '공연', kind: 'main' },
-  { date: '2026-12-06', title: '일직', sub: 'Google My Tasks', tag: '근무', kind: 'main' },
-  { date: '2026-12-18', title: '엄마빠 호두까기', sub: 'Google My Tasks (예매 메일 12/19 19:00)', tag: '예정', kind: 'main' },
-  { date: '2026-12-20', title: '10:00 KBS한국어능력시험 (제94회)', sub: '광주 금구중학교 · 수험번호 600162 (09:30 입실)', tag: '시험', kind: 'main' },
-  { date: '2026-12-24', title: '크리스마스 이브', sub: '기념일', tag: '기념', kind: 'holiday' },
-  { date: '2026-12-25', title: '4시 악뮤 콘서트 · 크리스마스', sub: 'Google My Tasks + 공휴일', tag: '공연', kind: 'main' },
-  { date: '2026-12-31', title: '섣달 그믐날', sub: '기념일', tag: '기념', kind: 'holiday' },
-  { date: '2027-01-01', title: '새해첫날', sub: '공휴일', tag: '휴일', kind: 'holiday' },
-  { date: '2027-02-07', title: '설날', sub: '공휴일', tag: '휴일', kind: 'holiday' },
-  { date: '2027-02-08', title: '설날 연휴', sub: '공휴일', tag: '휴일', kind: 'holiday' },
-  { date: '2027-02-09', title: '쉬는 날 설날', sub: '대체공휴일', tag: '휴일', kind: 'holiday' },
-  { date: '2027-03-01', title: '삼일절', sub: '공휴일', tag: '휴일', kind: 'holiday' },
-  { date: '2027-03-23', title: '뽐 생일', sub: 'Google My Tasks', tag: '생일', kind: 'main' },
-  { date: '2027-04-05', title: '식목일', sub: '기념일', tag: '기념', kind: 'holiday' }
+  {
+    "date": "2026-10-01",
+    "title": "국군의날",
+    "sub": "기념일",
+    "tag": "휴일",
+    "kind": "holiday"
+  },
+  {
+    "date": "2026-10-03",
+    "title": "12:00 네일",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-10-03",
+    "title": "2:30 아르크씨엘 제니스",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-10-03",
+    "title": "개천절",
+    "sub": "공휴일",
+    "tag": "휴일",
+    "kind": "holiday"
+  },
+  {
+    "date": "2026-10-05",
+    "title": "쉬는 날 개천절",
+    "sub": "대체공휴일",
+    "tag": "휴일",
+    "kind": "holiday"
+  },
+  {
+    "date": "2026-10-08",
+    "title": "진주 유등 축제",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-10-09",
+    "title": "한글날",
+    "sub": "공휴일",
+    "tag": "휴일",
+    "kind": "holiday"
+  },
+  {
+    "date": "2026-10-10",
+    "title": "마법 시작",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-10-15",
+    "title": "11:30 속눈썹펌",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-10-16",
+    "title": "pomba 교육",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-10-17",
+    "title": "신세계 가기(디올백, 몽클레어, 보테가 조디)",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-10-17",
+    "title": "5시 성권 결혼",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-10-17",
+    "title": "한전 필기",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-10-18",
+    "title": "한국어 시험",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-10-19",
+    "title": "노트북 대여 당장",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-10-24",
+    "title": "7시 시립발레단",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-10-24",
+    "title": "2시 JS 승재 주임님 결혼식",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-10-24",
+    "title": "10시 여유 세신",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-10-25",
+    "title": "현뎡 점심",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-10-25",
+    "title": "저녁 가족모임",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-10-27",
+    "title": "한전 필기 발표",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-10-27",
+    "title": "사내자격 출장",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-10-28",
+    "title": "달지, 예문 저녁 약속",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-01",
+    "title": "서울 여행",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-02",
+    "title": "연차",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-03",
+    "title": "아빠의 생일",
+    "sub": "Google 캘린더",
+    "tag": "생일",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-06",
+    "title": "6~8 인재원 휴양소",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-07",
+    "title": "상밍의 생일",
+    "sub": "Google 캘린더",
+    "tag": "생일",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-08",
+    "title": "백화점, 유니클로(브라, 양말)",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-08",
+    "title": "지현 대리님 결혼식",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-11",
+    "title": "마법 시작일",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-14",
+    "title": "대구 여행",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-16",
+    "title": "생일 축하합니다!",
+    "sub": "Google 캘린더",
+    "tag": "생일",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-20",
+    "title": "용산 코스",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-20",
+    "title": "pomba 마지막 강의",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-21",
+    "title": "신발 밑창 달기",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-21",
+    "title": "2시 아르크씨엘",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-21",
+    "title": "10시 네일",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-22",
+    "title": "트리 설치",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-23",
+    "title": "11:30 속눈썹펌",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-25",
+    "title": "7:30 acc 공연(사원증 필수)",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-26",
+    "title": "오송 계량 교육 출장",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-27",
+    "title": "서울 ESG 교육 출장",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-27",
+    "title": "그랜드 하얏트 갤러리",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-28",
+    "title": "오전 블랙박스",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-28",
+    "title": "12시 진아 차장님 결혼식",
+    "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-11-30",
+    "title": "한국어 공부 시작하기 ~",
+    "sub": "Google My Tasks",
+    "tag": "예정",
+    "kind": "main"
+  },
+  {
+    "date": "2026-12-02",
+    "title": "6:30 콘진원 트레바리",
+    "sub": "Google My Tasks",
+    "tag": "예정",
+    "kind": "main"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "7:30 재즈 공연",
+    "sub": "Google My Tasks",
+    "tag": "예정",
+    "kind": "main"
+  },
+  {
+    "date": "2026-12-06",
+    "title": "일직",
+    "sub": "Google My Tasks",
+    "tag": "예정",
+    "kind": "main"
+  },
+  {
+    "date": "2026-12-18",
+    "title": "엄마빠 호두까기",
+    "sub": "Google My Tasks",
+    "tag": "예정",
+    "kind": "main"
+  },
+  {
+    "date": "2026-12-20",
+    "title": "10:00 KBS한국어능력시험 (제94회)",
+    "sub": "광주 금구중학교 · 수험번호 600162 (09:30 입실)",
+    "tag": "시험",
+    "kind": "main"
+  },
+  {
+    "date": "2026-12-24",
+    "title": "크리스마스 이브",
+    "sub": "기념일",
+    "tag": "기념",
+    "kind": "holiday"
+  },
+  {
+    "date": "2026-12-25",
+    "title": "4시 악뮤 콘서트",
+    "sub": "Google My Tasks",
+    "tag": "예정",
+    "kind": "main"
+  },
+  {
+    "date": "2026-12-25",
+    "title": "크리스마스",
+    "sub": "공휴일",
+    "tag": "휴일",
+    "kind": "holiday"
+  },
+  {
+    "date": "2026-12-31",
+    "title": "섣달 그믐날",
+    "sub": "기념일",
+    "tag": "기념",
+    "kind": "holiday"
+  },
+  {
+    "date": "2027-01-01",
+    "title": "새해첫날",
+    "sub": "공휴일",
+    "tag": "휴일",
+    "kind": "holiday"
+  },
+  {
+    "date": "2027-02-07",
+    "title": "설날",
+    "sub": "공휴일",
+    "tag": "휴일",
+    "kind": "holiday"
+  },
+  {
+    "date": "2027-02-08",
+    "title": "설날 연휴",
+    "sub": "공휴일",
+    "tag": "휴일",
+    "kind": "holiday"
+  },
+  {
+    "date": "2027-02-09",
+    "title": "쉬는 날 설날",
+    "sub": "대체공휴일",
+    "tag": "휴일",
+    "kind": "holiday"
+  },
+  {
+    "date": "2027-03-01",
+    "title": "삼일절",
+    "sub": "공휴일",
+    "tag": "휴일",
+    "kind": "holiday"
+  },
+  {
+    "date": "2027-03-23",
+    "title": "뽐 생일",
+    "sub": "Google My Tasks",
+    "tag": "예정",
+    "kind": "main"
+  },
+  {
+    "date": "2027-04-05",
+    "title": "식목일",
+    "sub": "기념일",
+    "tag": "기념",
+    "kind": "holiday"
+  }
 ];
 
 let calYear = 2026;
