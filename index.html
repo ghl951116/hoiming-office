@@ -1782,7 +1782,7 @@ function renderCalendar() {
     const isToday = (ds === '2026-11-29');
     let bg = 'transparent', col = 'var(--ink)', bdr = 'none';
     if (hasMain) { bg = 'var(--accent-soft)'; col = 'var(--accent)'; }
-    else if (hasHol) { bg = 'var(--soft)'; col = 'var(--muted)'; }
+    else if (hasHol) { bg = '#fff1f2'; col = 'var(--red)'; }
     if (isToday) { bdr = '1.5px solid var(--accent)'; }
     const dot = dayEvts.length ? '•' : '';
     cells += `<div style="padding:6px 0; border-radius:8px; background:${bg}; color:${col}; border:${bdr};">${d}${dot}</div>`;
@@ -1797,10 +1797,14 @@ function renderCalendar() {
     document.getElementById('calEventList').innerHTML = monthEvts.map(e => {
       const mmdd = e.date.slice(5).replace('-', '/');
       const isOverdue = (e.sub === 'Google My Tasks' && e.tag === '예정' && e.date < todayIso);
+      const isHol = (e.kind === 'holiday');
+      const titleStyle = isHol ? ' style="color:var(--red);"' : '';
       const tagHtml = isOverdue
         ? `<span class="pill-tag" style="background:#ffe4e6; color:var(--red);">미완료</span>`
+        : isHol
+        ? `<span class="pill-tag" style="background:#ffe4e6; color:var(--red);">${e.tag}</span>`
         : `<span class="pill-tag">${e.tag}</span>`;
-      return `<div class="item-row"><div><strong>${mmdd} · ${e.title}</strong><div class="item-sub">${e.sub}</div></div>${tagHtml}</div>`;
+      return `<div class="item-row"><div><strong${titleStyle}>${mmdd} · ${e.title}</strong><div class="item-sub">${e.sub}</div></div>${tagHtml}</div>`;
     }).join('');
   }
 }
