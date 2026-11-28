@@ -2106,12 +2106,34 @@ renderCalendar();
 
   function toggleCareStats() {
     const panel = document.getElementById('careStatsPanel');
+    const bday = document.getElementById('birthdayPanel');
     if (panel.style.display === 'none') {
+      if (bday) bday.style.display = 'none';
       renderCareStats();
       panel.style.display = 'block';
     } else {
       panel.style.display = 'none';
     }
+  }
+
+  function formatElapsed(days) {
+    if (days <= 0) return '오늘';
+    const parts = [];
+    if (days >= 30) {
+      const mo = Math.floor(days / 30);
+      const rem = days % 30;
+      const w = Math.floor(rem / 7);
+      const r = rem % 7;
+      parts.push(mo + '달');
+      if (w > 0) parts.push(w + '주');
+      if (r > 0) parts.push(r + '일');
+    } else {
+      const w = Math.floor(days / 7);
+      const r = days % 7;
+      if (w > 0) parts.push(w + '주');
+      if (r > 0 || parts.length === 0) parts.push(r + '일');
+    }
+    return 'D+' + parts.join(' ');
   }
 
   function renderCareStats() {
@@ -2159,8 +2181,15 @@ renderCalendar();
             return `<div style="font-size:12px; color:var(--muted); margin-top:4px;">· ${e.date.slice(5).replace('-','/')} (${dow}) — ${e.title}${diffBadge}</div>`;
           }).join('')
         : '<div style="font-size:12px; color:var(--muted); margin-top:4px;">· 최근 6개월 일정 없음</div>';
+      let sinceBadge = '';
+      if (hits.length > 0) {
+        const dToday = new Date(toIso + 'T00:00:00');
+        const dLast = new Date(hits[0].date + 'T00:00:00');
+        const diffDays = Math.round((dToday - dLast) / 86400000);
+        sinceBadge = ` <span style="font-size:12px; color:var(--accent); font-weight:700;">· ${formatElapsed(diffDays)} 경과</span>`;
+      }
       return `<div class="item-row" style="align-items:flex-start;">
-        <div><strong>${c.label}</strong>${rows}</div>
+        <div><strong>${c.label}</strong>${sinceBadge}${rows}</div>
         <span class="pill-tag">${hits.length}회</span>
       </div>`;
     }).join('');
