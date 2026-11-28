@@ -353,7 +353,7 @@
     <div class="kpi-row">
       <div class="kpi-box"><div class="kpi-num">D-1</div><div class="kpi-lbl">11/30 한국어 공부</div></div>
       <div class="kpi-box"><div class="kpi-num">D-21</div><div class="kpi-lbl">12/20 한국어 시험</div></div>
-      <div class="kpi-box" onclick="toggleCareStats()" style="cursor:pointer; border:1.5px solid #dccbb3;"><div class="kpi-num">통계</div><div class="kpi-lbl">네일·속눈썹·미용실·세신 ▾</div></div>
+      <div class="kpi-box" onclick="toggleCareStats()" style="cursor:pointer; border:1.5px solid #dccbb3;"><div class="kpi-num">통계</div><div class="kpi-lbl">네일·속눈썹·미용실·세신·마법일 ▾</div></div>
     </div>
     <div class="card-box" id="careStatsPanel" style="display:none; margin-bottom:12px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -1787,7 +1787,8 @@ function shiftMonth(delta) {
       { label: '💅 네일', kws: ['네일'] },
       { label: '✨ 속눈썹펌', kws: ['속눈썹'] },
       { label: '💇‍♀️ 미용실', kws: ['미용실', '헤어', '염색', '커트', '클리닉'] },
-      { label: '🫧 세신', kws: ['세신'] }
+      { label: '🫧 세신', kws: ['세신'] },
+      { label: '🪄 마법일', kws: ['마법'] }
     ];
     const body = document.getElementById('careStatsBody');
     body.innerHTML = cats.map(c => {
