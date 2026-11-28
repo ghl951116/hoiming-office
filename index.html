@@ -2078,11 +2078,18 @@ const gcalEvents = [
 let calYear = 2026;
 let calMonth = 11; // 1-indexed (Nov 2026)
 
+let selectedDate = null;
+
 function shiftMonth(delta) {
   calMonth += delta;
   if (calMonth > 12) { calMonth = 1; calYear++; }
   if (calMonth < 1) { calMonth = 12; calYear--; }
+  selectedDate = null;
+  renderCalendar();
+}
 
+function selectDay(ds) {
+  selectedDate = (selectedDate === ds) ? null : ds;
   renderCalendar();
 }
 
@@ -2107,17 +2114,28 @@ function renderCalendar() {
     if (hasMain) { bg = 'var(--accent-soft)'; col = 'var(--accent)'; }
     else if (hasHol) { bg = '#fff1f2'; col = 'var(--red)'; }
     if (isToday) { bdr = '1.5px solid var(--accent)'; }
+    if (selectedDate === ds) { bg = 'var(--accent)'; col = '#fff'; }
     const dot = dayEvts.length ? '•' : '';
-    cells += `<div style="padding:6px 0; border-radius:8px; background:${bg}; color:${col}; border:${bdr};">${d}${dot}</div>`;
+    cells += `<div onclick="selectDay('${ds}')" style="cursor:pointer; padding:6px 0; border-radius:8px; background:${bg}; color:${col}; border:${bdr};">${d}${dot}</div>`;
   }
   document.getElementById('calGrid').innerHTML = cells;
 
-  if (!monthEvts.length) {
-    document.getElementById('calEventList').innerHTML = '<div class="item-row"><div class="item-sub">이달에 등록된 일정이 없어요.</div></div>';
+  const listEvts = selectedDate ? monthEvts.filter(e => e.date === selectedDate) : monthEvts;
+  let headerHtml = '';
+  if (selectedDate) {
+    const selDow = ['일','월','화','수','목','금','토'][new Date(selectedDate + 'T00:00:00').getDay()];
+    headerHtml = `<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0 10px; border-bottom:1px solid var(--line); margin-bottom:4px;">
+      <strong style="font-size:13px; color:var(--accent);">📌 ${selectedDate.slice(5).replace('-','/')} (${selDow}) 일정만 보기</strong>
+      <button class="chip-btn" onclick="selectDay('${selectedDate}')" style="padding:3px 10px;">전체 보기</button>
+    </div>`;
+  }
+  if (!listEvts.length) {
+    const emptyMsg = selectedDate ? '선택한 날짜에 등록된 일정이 없어요.' : '이달에 등록된 일정이 없어요.';
+    document.getElementById('calEventList').innerHTML = headerHtml + `<div class="item-row"><div class="item-sub">${emptyMsg}</div></div>`;
   } else {
     const nowKst = new Date();
     const todayIso = nowKst.getFullYear() + '-' + String(nowKst.getMonth()+1).padStart(2,'0') + '-' + String(nowKst.getDate()).padStart(2,'0');
-    document.getElementById('calEventList').innerHTML = monthEvts.map(e => {
+    document.getElementById('calEventList').innerHTML = headerHtml + listEvts.map(e => {
       const mmdd = e.date.slice(5).replace('-', '/');
       const dow = ['일','월','화','수','목','금','토'][new Date(e.date + 'T00:00:00').getDay()];
       const isOverdue = (e.sub === 'Google My Tasks' && e.tag === '예정' && e.date < todayIso);
