@@ -2309,7 +2309,7 @@ renderCalendar();
         const diff = Math.round((d1 - d0) / 86400000);
         items.push({
           diff,
-          label: b.mmdd.replace('-', '/') + ' · ' + b.title,
+          label: b.mmdd.replace('-', '/') + ' (' + ['일','월','화','수','목','금','토'][d1.getDay()] + ') · ' + b.title,
           sub: b.sub
         });
       } else if (b.date >= todayIso) {
