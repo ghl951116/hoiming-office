@@ -279,7 +279,7 @@
     <button class="nav-btn active" onclick="openTab('map', this)">🗺️ 맵</button>
     <button class="nav-btn" onclick="openTab('meeting', this)">💬 회의실 <span class="badge">2</span></button>
     <button class="nav-btn" onclick="openTab('dash', this)">📊 대시보드</button>
-    <button class="nav-btn" onclick="openTab('cal', this)">📅 캘린더</button>
+    <button class="nav-btn" onclick="openTab('cal', this)">📅 스케줄팀</button>
     <button class="nav-btn" onclick="openTab('routine', this)">⚡ 루틴</button>
     <button class="nav-btn" onclick="openTab('shop', this)">🛍️ 쇼핑·리뷰</button>
   </div>
@@ -348,45 +348,25 @@
   </div>
 
   <div id="tab-cal" class="panel">
-    <div class="section-title">📅 Google 캘린더 대시보드</div>
-    <div class="section-sub">ghl951116@gmail.com · 캘린더 + My Tasks 통합</div>
+    <div class="section-title">📅 스케줄팀 · Google 캘린더</div>
+    <div class="section-sub">ghl951116@gmail.com · 캘린더 + My Tasks 실시간 기준</div>
     <div class="kpi-row">
       <div class="kpi-box"><div class="kpi-num">D-1</div><div class="kpi-lbl">11/30 한국어 공부</div></div>
       <div class="kpi-box"><div class="kpi-num">D-21</div><div class="kpi-lbl">12/20 한국어 시험</div></div>
-      <div class="kpi-box"><div class="kpi-num">8건</div><div class="kpi-lbl">12월 주요 일정</div></div>
+      <div class="kpi-box"><div class="kpi-num" id="monthEvtCount">0건</div><div class="kpi-lbl" id="monthEvtLabel">이달 일정</div></div>
     </div>
     <div class="card-box">
-      <div style="font-weight:800; font-size:14px; margin-bottom:10px;">2026년 12월 한눈에 보기</div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <button class="icon-btn" onclick="shiftMonth(-1)">◀ 이전 달</button>
+        <strong id="calMonthTitle" style="font-size:15px;">2026년 11월</strong>
+        <button class="icon-btn" onclick="shiftMonth(1)">다음 달 ▶</button>
+      </div>
       <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:4px; text-align:center; font-size:11px; color:var(--muted); margin-bottom:6px;">
         <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
       </div>
-      <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:4px; text-align:center; font-size:12px; font-weight:700;">
-        <div style="opacity:.35;padding:6px 0;">29</div><div style="opacity:.35;padding:6px 0;background:var(--accent-soft);border-radius:8px;">30•</div>
-        <div style="padding:6px 0;">1</div><div style="padding:6px 0;background:var(--accent-soft);border-radius:8px;color:var(--accent);">2•</div>
-        <div style="padding:6px 0;">3</div><div style="padding:6px 0;background:var(--accent-soft);border-radius:8px;color:var(--accent);">4•</div>
-        <div style="padding:6px 0;">5</div>
-        <div style="padding:6px 0;background:var(--accent-soft);border-radius:8px;color:var(--accent);">6•</div><div style="padding:6px 0;">7</div>
-        <div style="padding:6px 0;">8</div><div style="padding:6px 0;">9</div><div style="padding:6px 0;">10</div><div style="padding:6px 0;">11</div>
-        <div style="padding:6px 0;background:var(--soft);border-radius:8px;">12</div>
-        <div style="padding:6px 0;">13</div><div style="padding:6px 0;">14</div><div style="padding:6px 0;">15</div><div style="padding:6px 0;">16</div><div style="padding:6px 0;">17</div>
-        <div style="padding:6px 0;background:var(--accent-soft);border-radius:8px;color:var(--accent);">18•</div>
-        <div style="padding:6px 0;background:var(--soft);border-radius:8px;">19</div>
-        <div style="padding:6px 0;background:var(--accent);color:#fff;border-radius:8px;">20★</div>
-        <div style="padding:6px 0;">21</div><div style="padding:6px 0;">22</div><div style="padding:6px 0;">23</div>
-        <div style="padding:6px 0;">24</div><div style="padding:6px 0;background:var(--accent-soft);border-radius:8px;color:var(--accent);">25•</div>
-        <div style="padding:6px 0;">26</div>
-        <div style="padding:6px 0;">27</div><div style="padding:6px 0;">28</div><div style="padding:6px 0;">29</div><div style="padding:6px 0;">30</div><div style="padding:6px 0;">31</div>
-      </div>
+      <div id="calGrid" style="display:grid; grid-template-columns:repeat(7,1fr); gap:4px; text-align:center; font-size:12px; font-weight:700;"></div>
     </div>
-    <div class="card-box">
-      <div class="item-row"><div><strong>11/30 (월) · 한국어 공부 시작하기 ~</strong><div class="item-sub">Google My Tasks</div></div><span class="pill-tag">D-1</span></div>
-      <div class="item-row"><div><strong>12/02 (수) 18:30 · 콘진원 트레바리</strong><div class="item-sub">Google My Tasks</div></div><span class="pill-tag">D-3</span></div>
-      <div class="item-row"><div><strong>12/04 (금) 19:30 · 재즈 공연</strong><div class="item-sub">Google My Tasks</div></div><span class="pill-tag">D-5</span></div>
-      <div class="item-row"><div><strong>12/06 (일) · 일직</strong><div class="item-sub">Google My Tasks</div></div><span class="pill-tag">D-7</span></div>
-      <div class="item-row"><div><strong>12/18 (금) · 엄마빠 호두까기</strong><div class="item-sub">Google My Tasks (예매 메일은 12/19 19:00)</div></div><span class="pill-tag">예정</span></div>
-      <div class="item-row"><div><strong>12/20 (일) 10:00 · KBS한국어능력시험</strong><div class="item-sub">광주 금구중학교 · 수험번호 600162 (09:30 입실 마감)</div></div><span class="pill-tag">시험</span></div>
-      <div class="item-row"><div><strong>12/25 (금) 16:00 · 4시 악뮤 콘서트</strong><div class="item-sub">크리스마스 · Google My Tasks</div></div><span class="pill-tag">공연</span></div>
-    </div>
+    <div class="card-box" id="calEventList"></div>
   </div>
 
   <div id="tab-routine" class="panel">
@@ -488,6 +468,80 @@ function updateClock() {
 }
 updateClock();
 setInterval(updateClock, 30000);
+
+const gcalEvents = [
+  { date: '2026-10-01', title: '국군의날', sub: '기념일', tag: '휴일', kind: 'holiday' },
+  { date: '2026-10-03', title: '개천절', sub: '공휴일', tag: '휴일', kind: 'holiday' },
+  { date: '2026-10-05', title: '쉬는 날 개천절', sub: '대체공휴일', tag: '휴일', kind: 'holiday' },
+  { date: '2026-10-09', title: '한글날', sub: '공휴일', tag: '휴일', kind: 'holiday' },
+  { date: '2026-11-03', title: '아빠의 생일', sub: 'Google 캘린더', tag: '생일', kind: 'main' },
+  { date: '2026-11-07', title: '상밍의 생일', sub: 'Google 캘린더', tag: '생일', kind: 'main' },
+  { date: '2026-11-16', title: '생일 축하합니다!', sub: 'Google 캘린더', tag: '생일', kind: 'main' },
+  { date: '2026-11-30', title: '한국어 공부 시작하기 ~', sub: 'Google My Tasks', tag: 'D-1', kind: 'main' },
+  { date: '2026-12-02', title: '6:30 콘진원 트레바리', sub: 'Google My Tasks', tag: '일정', kind: 'main' },
+  { date: '2026-12-04', title: '7:30 재즈 공연', sub: 'Google My Tasks', tag: '공연', kind: 'main' },
+  { date: '2026-12-06', title: '일직', sub: 'Google My Tasks', tag: '근무', kind: 'main' },
+  { date: '2026-12-18', title: '엄마빠 호두까기', sub: 'Google My Tasks (예매 메일 12/19 19:00)', tag: '예정', kind: 'main' },
+  { date: '2026-12-20', title: '10:00 KBS한국어능력시험 (제94회)', sub: '광주 금구중학교 · 수험번호 600162 (09:30 입실)', tag: '시험', kind: 'main' },
+  { date: '2026-12-24', title: '크리스마스 이브', sub: '기념일', tag: '기념', kind: 'holiday' },
+  { date: '2026-12-25', title: '4시 악뮤 콘서트 · 크리스마스', sub: 'Google My Tasks + 공휴일', tag: '공연', kind: 'main' },
+  { date: '2026-12-31', title: '섣달 그믐날', sub: '기념일', tag: '기념', kind: 'holiday' },
+  { date: '2027-01-01', title: '새해첫날', sub: '공휴일', tag: '휴일', kind: 'holiday' },
+  { date: '2027-02-07', title: '설날', sub: '공휴일', tag: '휴일', kind: 'holiday' },
+  { date: '2027-02-08', title: '설날 연휴', sub: '공휴일', tag: '휴일', kind: 'holiday' },
+  { date: '2027-02-09', title: '쉬는 날 설날', sub: '대체공휴일', tag: '휴일', kind: 'holiday' },
+  { date: '2027-03-01', title: '삼일절', sub: '공휴일', tag: '휴일', kind: 'holiday' },
+  { date: '2027-03-23', title: '뽐 생일', sub: 'Google My Tasks', tag: '생일', kind: 'main' },
+  { date: '2027-04-05', title: '식목일', sub: '기념일', tag: '기념', kind: 'holiday' }
+];
+
+let calYear = 2026;
+let calMonth = 11; // 1-indexed (Nov 2026)
+
+function shiftMonth(delta) {
+  calMonth += delta;
+  if (calMonth > 12) { calMonth = 1; calYear++; }
+  if (calMonth < 1) { calMonth = 12; calYear--; }
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const ym = calYear + '-' + String(calMonth).padStart(2, '0');
+  document.getElementById('calMonthTitle').textContent = calYear + '년 ' + calMonth + '월';
+  const firstDay = new Date(calYear, calMonth - 1, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth, 0).getDate();
+  const monthEvts = gcalEvents.filter(e => e.date.startsWith(ym));
+  document.getElementById('monthEvtCount').textContent = monthEvts.length + '건';
+  document.getElementById('monthEvtLabel').textContent = calMonth + '월 일정';
+
+  let cells = '';
+  for (let i = 0; i < firstDay; i++) cells += '<div></div>';
+  for (let d = 1; d <= daysInMonth; d++) {
+    const ds = ym + '-' + String(d).padStart(2, '0');
+    const dayEvts = monthEvts.filter(e => e.date === ds);
+    const hasMain = dayEvts.some(e => e.kind === 'main');
+    const hasHol = dayEvts.some(e => e.kind === 'holiday');
+    const isToday = (ds === '2026-11-29');
+    let bg = 'transparent', col = 'var(--ink)', bdr = 'none';
+    if (hasMain) { bg = 'var(--accent-soft)'; col = 'var(--accent)'; }
+    else if (hasHol) { bg = 'var(--soft)'; col = 'var(--muted)'; }
+    if (isToday) { bdr = '1.5px solid var(--accent)'; }
+    const dot = dayEvts.length ? '•' : '';
+    cells += `<div style="padding:6px 0; border-radius:8px; background:${bg}; color:${col}; border:${bdr};">${d}${dot}</div>`;
+  }
+  document.getElementById('calGrid').innerHTML = cells;
+
+  if (!monthEvts.length) {
+    document.getElementById('calEventList').innerHTML = '<div class="item-row"><div class="item-sub">이달에 등록된 일정이 없어요.</div></div>';
+  } else {
+    document.getElementById('calEventList').innerHTML = monthEvts.map(e => {
+      const mmdd = e.date.slice(5).replace('-', '/');
+      return `<div class="item-row"><div><strong>${mmdd} · ${e.title}</strong><div class="item-sub">${e.sub}</div></div><span class="pill-tag">${e.tag}</span></div>`;
+    }).join('');
+  }
+}
+renderCalendar();
+
 </script>
 </body>
 </html>
