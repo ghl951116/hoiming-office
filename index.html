@@ -1792,9 +1792,15 @@ function renderCalendar() {
   if (!monthEvts.length) {
     document.getElementById('calEventList').innerHTML = '<div class="item-row"><div class="item-sub">이달에 등록된 일정이 없어요.</div></div>';
   } else {
+    const nowKst = new Date();
+    const todayIso = nowKst.getFullYear() + '-' + String(nowKst.getMonth()+1).padStart(2,'0') + '-' + String(nowKst.getDate()).padStart(2,'0');
     document.getElementById('calEventList').innerHTML = monthEvts.map(e => {
       const mmdd = e.date.slice(5).replace('-', '/');
-      return `<div class="item-row"><div><strong>${mmdd} · ${e.title}</strong><div class="item-sub">${e.sub}</div></div><span class="pill-tag">${e.tag}</span></div>`;
+      const isOverdue = (e.sub === 'Google My Tasks' && e.tag === '예정' && e.date < todayIso);
+      const tagHtml = isOverdue
+        ? `<span class="pill-tag" style="background:#ffe4e6; color:var(--red);">미완료</span>`
+        : `<span class="pill-tag">${e.tag}</span>`;
+      return `<div class="item-row"><div><strong>${mmdd} · ${e.title}</strong><div class="item-sub">${e.sub}</div></div>${tagHtml}</div>`;
     }).join('');
   }
 }
