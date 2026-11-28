@@ -787,7 +787,7 @@ const gcalEvents = [
   },
   {
     "date": "2025-11-16",
-    "title": "회경 생일",
+    "title": "대표님 생일",
     "sub": "Google 캘린더",
     "tag": "일정",
     "kind": "main"
@@ -1578,7 +1578,7 @@ const gcalEvents = [
   },
   {
     "date": "2026-11-16",
-    "title": "회경 생일",
+    "title": "대표님 생일",
     "sub": "Google 캘린더",
     "tag": "일정",
     "kind": "main"
@@ -2040,7 +2040,7 @@ const gcalEvents = [
   },
   {
     "date": "2027-11-16",
-    "title": "회경 생일",
+    "title": "대표님 생일",
     "sub": "Google 캘린더",
     "tag": "일정",
     "kind": "main"
@@ -2138,7 +2138,7 @@ renderCalendar();
   const allBirthdays = [
   {
     "mmdd": "11-16",
-    "title": "회경 생일",
+    "title": "대표님 생일",
     "sub": "양력 생일",
     "solar": true
   },
@@ -2298,39 +2298,40 @@ renderCalendar();
     const now = new Date();
     const todayIso = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
     const d0 = new Date(todayIso + 'T00:00:00');
-    const items = allBirthdays.map(b => {
+    const lunarUpcoming = {};
+    const items = [];
+    allBirthdays.forEach(b => {
       if (b.solar) {
         const y = now.getFullYear();
         let nextDate = y + '-' + b.mmdd;
         if (nextDate < todayIso) nextDate = (y + 1) + '-' + b.mmdd;
         const d1 = new Date(nextDate + 'T00:00:00');
         const diff = Math.round((d1 - d0) / 86400000);
-        return {
-          sortKey: nextDate,
+        items.push({
           diff,
           label: b.mmdd.replace('-', '/') + ' · ' + b.title,
-          sub: b.sub,
-          isUpcoming: true
-        };
-      } else {
-        const d1 = new Date(b.date + 'T00:00:00');
-        const diff = Math.round((d1 - d0) / 86400000);
-        const dow = ['일','월','화','수','목','금','토'][d1.getDay()];
-        return {
-          sortKey: b.date,
-          diff,
-          label: b.date + ' (' + dow + ') · ' + b.title,
-          sub: b.sub,
-          isUpcoming: diff >= 0
-        };
+          sub: b.sub
+        });
+      } else if (b.date >= todayIso) {
+        if (!lunarUpcoming[b.title] || b.date < lunarUpcoming[b.title].date) {
+          lunarUpcoming[b.title] = b;
+        }
       }
     });
-    const upcoming = items.filter(x => x.isUpcoming).sort((a, b) => a.diff - b.diff);
-    const past = items.filter(x => !x.isUpcoming).sort((a, b) => b.sortKey.localeCompare(a.sortKey));
-    const ordered = upcoming.concat(past);
-    document.getElementById('birthdayBody').innerHTML = ordered.map(x => {
-      const badge = x.diff === 0 ? 'D-DAY' : (x.diff > 0 ? 'D-' + x.diff : '지남');
-      const badgeStyle = x.diff >= 0 && x.diff <= 30 ? 'background:#ffe4e6; color:var(--red);' : '';
+    Object.values(lunarUpcoming).forEach(b => {
+      const d1 = new Date(b.date + 'T00:00:00');
+      const diff = Math.round((d1 - d0) / 86400000);
+      const dow = ['일','월','화','수','목','금','토'][d1.getDay()];
+      items.push({
+        diff,
+        label: b.date + ' (' + dow + ') · ' + b.title,
+        sub: b.sub
+      });
+    });
+    items.sort((a, b) => a.diff - b.diff);
+    document.getElementById('birthdayBody').innerHTML = items.map(x => {
+      const badge = x.diff === 0 ? 'D-DAY' : ('D-' + x.diff);
+      const badgeStyle = x.diff <= 30 ? 'background:#ffe4e6; color:var(--red);' : '';
       return `<div class="item-row">
         <div><strong>${x.label}</strong><div class="item-sub">${x.sub}</div></div>
         <span class="pill-tag" style="${badgeStyle}">${badge}</span>
