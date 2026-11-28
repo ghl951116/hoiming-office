@@ -1874,9 +1874,22 @@ renderCalendar();
               const d1 = new Date(e.date + 'T00:00:00');
               const d2 = new Date(hits[idx + 1].date + 'T00:00:00');
               const days = Math.round((d1 - d2) / 86400000);
-              const w = Math.floor(days / 7);
-              const r = days % 7;
-              const label = (w > 0 && r > 0) ? `D+${w}주 ${r}일` : (w > 0 ? `D+${w}주` : `D+${r}일`);
+              const parts = [];
+              if (days >= 30) {
+                const mo = Math.floor(days / 30);
+                const rem = days % 30;
+                const w = Math.floor(rem / 7);
+                const r = rem % 7;
+                parts.push(mo + '달');
+                if (w > 0) parts.push(w + '주');
+                if (r > 0) parts.push(r + '일');
+              } else {
+                const w = Math.floor(days / 7);
+                const r = days % 7;
+                if (w > 0) parts.push(w + '주');
+                if (r > 0 || parts.length === 0) parts.push(r + '일');
+              }
+              const label = 'D+' + parts.join(' ');
               diffBadge = ` <span style="color:var(--accent); font-weight:700;">(${label})</span>`;
             }
             return `<div style="font-size:12px; color:var(--muted); margin-top:4px;">· ${e.date.slice(5).replace('-','/')} (${dow}) — ${e.title}${diffBadge}</div>`;
