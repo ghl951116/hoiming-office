@@ -353,7 +353,14 @@
     <div class="kpi-row">
       <div class="kpi-box"><div class="kpi-num">D-1</div><div class="kpi-lbl">11/30 한국어 공부</div></div>
       <div class="kpi-box"><div class="kpi-num">D-21</div><div class="kpi-lbl">12/20 한국어 시험</div></div>
-      <div class="kpi-box"><div class="kpi-num" id="monthEvtCount">0건</div><div class="kpi-lbl" id="monthEvtLabel">이달 일정</div></div>
+      <div class="kpi-box" onclick="toggleCareStats()" style="cursor:pointer; border:1.5px solid #dccbb3;"><div class="kpi-num">통계</div><div class="kpi-lbl">네일·속눈썹·미용실·세신 ▾</div></div>
+    </div>
+    <div class="card-box" id="careStatsPanel" style="display:none; margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong style="font-size:14px;">📊 최근 6개월 케어 통계</strong>
+        <button class="chip-btn" onclick="toggleCareStats()" style="padding:4px 10px;">닫기</button>
+      </div>
+      <div id="careStatsBody"></div>
     </div>
     <div class="card-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -1760,6 +1767,45 @@ function shiftMonth(delta) {
   calMonth += delta;
   if (calMonth > 12) { calMonth = 1; calYear++; }
   if (calMonth < 1) { calMonth = 12; calYear--; }
+
+  function toggleCareStats() {
+    const panel = document.getElementById('careStatsPanel');
+    if (panel.style.display === 'none') {
+      renderCareStats();
+      panel.style.display = 'block';
+    } else {
+      panel.style.display = 'none';
+    }
+  }
+
+  function renderCareStats() {
+    const now = new Date();
+    const sixAgo = new Date(now.getFullYear(), now.getMonth() - 6, now.getDate());
+    const fromIso = sixAgo.getFullYear() + '-' + String(sixAgo.getMonth()+1).padStart(2,'0') + '-' + String(sixAgo.getDate()).padStart(2,'0');
+    const toIso = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+    const cats = [
+      { label: '💅 네일', kws: ['네일'] },
+      { label: '✨ 속눈썹펌', kws: ['속눈썹'] },
+      { label: '💇‍♀️ 미용실', kws: ['미용실', '헤어', '염색', '커트', '클리닉'] },
+      { label: '🫧 세신', kws: ['세신'] }
+    ];
+    const body = document.getElementById('careStatsBody');
+    body.innerHTML = cats.map(c => {
+      const hits = gcalEvents.filter(e => e.date >= fromIso && e.date <= toIso && c.kws.some(k => e.title.includes(k)))
+        .sort((a, b) => b.date.localeCompare(a.date));
+      const rows = hits.length
+        ? hits.map(e => {
+            const dow = ['일','월','화','수','목','금','토'][new Date(e.date + 'T00:00:00').getDay()];
+            return `<div style="font-size:12px; color:var(--muted); margin-top:4px;">· ${e.date.slice(5).replace('-','/')} (${dow}) — ${e.title}</div>`;
+          }).join('')
+        : '<div style="font-size:12px; color:var(--muted); margin-top:4px;">· 최근 6개월 일정 없음</div>';
+      return `<div class="item-row" style="align-items:flex-start;">
+        <div><strong>${c.label}</strong>${rows}</div>
+        <span class="pill-tag">${hits.length}회</span>
+      </div>`;
+    }).join('');
+  }
+
   renderCalendar();
 }
 
@@ -1769,8 +1815,8 @@ function renderCalendar() {
   const firstDay = new Date(calYear, calMonth - 1, 1).getDay();
   const daysInMonth = new Date(calYear, calMonth, 0).getDate();
   const monthEvts = gcalEvents.filter(e => e.date.startsWith(ym));
-  document.getElementById('monthEvtCount').textContent = monthEvts.length + '건';
-  document.getElementById('monthEvtLabel').textContent = calMonth + '월 일정';
+  if(document.getElementById('monthEvtCount')) document.getElementById('monthEvtCount').textContent = monthEvts.length + '건';
+  if(document.getElementById('monthEvtLabel')) document.getElementById('monthEvtLabel').textContent = calMonth + '월 일정';
 
   let cells = '';
   for (let i = 0; i < firstDay; i++) cells += '<div></div>';
