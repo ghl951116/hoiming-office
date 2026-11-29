@@ -439,9 +439,21 @@
     <div class="section-title">📅 스케줄팀 · Google 캘린더</div>
     <div class="section-sub">ghl951116@gmail.com · 캘린더 + My Tasks 실시간 기준</div>
     <div class="kpi-row">
-      <div class="kpi-box"><div class="kpi-num">D-1</div><div class="kpi-lbl">11/30 한국어 공부</div></div>
+      <div class="kpi-box" onclick="toggleHolidays()" style="cursor:pointer;"><div class="kpi-num">연휴·연차</div><div class="kpi-lbl">26·27·28년 공휴일 ▾</div></div>
       <div class="kpi-box" onclick="toggleBirthdays()" style="cursor:pointer;"><div class="kpi-num">생일</div><div class="kpi-lbl">가족·소중한 날 ▾</div></div>
       <div class="kpi-box" onclick="toggleCareStats()" style="cursor:pointer;"><div class="kpi-num">자기관리</div><div class="kpi-lbl">네일·속눈썹·미용실·세신·마법 ▾</div></div>
+    </div>
+    <div class="card-box" id="holidayPanel" style="display:none; margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong style="font-size:14px;">🗓️ 연휴 · 연차 (3개년 공휴일)</strong>
+        <button class="chip-btn" onclick="toggleHolidays()" style="padding:4px 10px;">닫기</button>
+      </div>
+      <div style="display:flex; gap:6px; margin-bottom:10px;">
+        <button class="chip-btn active" id="holTab2026" onclick="renderHolidays(2026)">2026년</button>
+        <button class="chip-btn" id="holTab2027" onclick="renderHolidays(2027)">2027년</button>
+        <button class="chip-btn" id="holTab2028" onclick="renderHolidays(2028)">2028년</button>
+      </div>
+      <div id="holidayBody" style="max-height:340px; overflow-y:auto;"></div>
     </div>
     <div class="card-box" id="birthdayPanel" style="display:none; margin-bottom:12px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -2600,6 +2612,134 @@ renderCalendar();
         <span class="pill-tag" style="${badgeStyle}">${badge}</span>
       </div>`;
     }).join('');
+  }
+
+  const HOLIDAY_DATA = {
+    2026: {
+      tips: [
+        '💡 12/25(금) 성탄절 → 금·토·일 3일 연휴! (12/24 또는 12/28 연차 시 4일)'
+      ],
+      items: [
+        { date: '2026-01-01', name: '신정' },
+        { date: '2026-02-16', name: '설날 연휴' },
+        { date: '2026-02-17', name: '설날' },
+        { date: '2026-02-18', name: '설날 연휴' },
+        { date: '2026-03-01', name: '삼일절' },
+        { date: '2026-03-02', name: '대체공휴일(삼일절)' },
+        { date: '2026-05-01', name: '근로자의 날' },
+        { date: '2026-05-05', name: '어린이날' },
+        { date: '2026-05-24', name: '부처님오신날' },
+        { date: '2026-05-25', name: '대체공휴일(부처님오신날)' },
+        { date: '2026-06-03', name: '전국동시지방선거' },
+        { date: '2026-06-06', name: '현충일' },
+        { date: '2026-07-17', name: '제헌절' },
+        { date: '2026-08-15', name: '광복절' },
+        { date: '2026-08-17', name: '대체공휴일(광복절)' },
+        { date: '2026-09-24', name: '추석 연휴' },
+        { date: '2026-09-25', name: '추석' },
+        { date: '2026-09-26', name: '추석 연휴' },
+        { date: '2026-10-03', name: '개천절' },
+        { date: '2026-10-05', name: '대체공휴일(개천절)' },
+        { date: '2026-10-09', name: '한글날' },
+        { date: '2026-12-25', name: '크리스마스' }
+      ]
+    },
+    2027: {
+      tips: [
+        '💡 5/4(화) 연차 → 5/1(토)~5/5(수) 5일 황금연휴! (5/3 근로자의 날 대체공휴일)',
+        '💡 10/4(월) 개천절 대체공휴일 → 토·일·월 3일 연휴 / 10/9~11 한글날 3일 연휴',
+        '💡 12/27(월) 크리스마스 대체공휴일 → 토·일·월 3일 연휴'
+      ],
+      items: [
+        { date: '2027-01-01', name: '신정' },
+        { date: '2027-02-06', name: '설날 연휴' },
+        { date: '2027-02-07', name: '설날' },
+        { date: '2027-02-08', name: '설날 연휴' },
+        { date: '2027-02-09', name: '대체공휴일(설날)' },
+        { date: '2027-03-01', name: '삼일절' },
+        { date: '2027-05-01', name: '근로자의 날' },
+        { date: '2027-05-03', name: '대체공휴일(근로자의 날)' },
+        { date: '2027-05-05', name: '어린이날' },
+        { date: '2027-05-13', name: '부처님오신날' },
+        { date: '2027-06-06', name: '현충일' },
+        { date: '2027-07-17', name: '제헌절' },
+        { date: '2027-07-19', name: '대체공휴일(제헌절)' },
+        { date: '2027-08-15', name: '광복절' },
+        { date: '2027-08-16', name: '대체공휴일(광복절)' },
+        { date: '2027-09-14', name: '추석 연휴' },
+        { date: '2027-09-15', name: '추석' },
+        { date: '2027-09-16', name: '추석 연휴' },
+        { date: '2027-10-03', name: '개천절' },
+        { date: '2027-10-04', name: '대체공휴일(개천절)' },
+        { date: '2027-10-09', name: '한글날' },
+        { date: '2027-10-11', name: '대체공휴일(한글날)' },
+        { date: '2027-12-25', name: '크리스마스' },
+        { date: '2027-12-27', name: '대체공휴일(크리스마스)' }
+      ]
+    },
+    2028: {
+      tips: [
+        '💡 1/24(월)·1/25(화) 연차 2개 → 1/22(토)~1/30(일) 9일 설 연휴!',
+        '💡 5/3(수)·5/4(목) 연차 2개 → 4/29(토)~5/7(일) 9일 연휴! (근로자의 날+석가탄신일+어린이날)',
+        '💡 10/6(금) 연차 1개 → 10/2(월)~10/9(월) 8일 추석·한글날 연휴! (10/5 대체공휴일)'
+      ],
+      items: [
+        { date: '2028-01-01', name: '신정' },
+        { date: '2028-01-26', name: '설날 연휴' },
+        { date: '2028-01-27', name: '설날' },
+        { date: '2028-01-28', name: '설날 연휴' },
+        { date: '2028-03-01', name: '삼일절' },
+        { date: '2028-05-01', name: '근로자의 날' },
+        { date: '2028-05-02', name: '부처님오신날' },
+        { date: '2028-05-05', name: '어린이날' },
+        { date: '2028-06-06', name: '현충일' },
+        { date: '2028-07-17', name: '제헌절' },
+        { date: '2028-08-15', name: '광복절' },
+        { date: '2028-10-02', name: '추석 연휴' },
+        { date: '2028-10-03', name: '추석 · 개천절' },
+        { date: '2028-10-04', name: '추석 연휴' },
+        { date: '2028-10-05', name: '대체공휴일(추석·개천절)' },
+        { date: '2028-10-09', name: '한글날' },
+        { date: '2028-12-25', name: '크리스마스' }
+      ]
+    }
+  };
+  let selectedHolYear = 2026;
+  function toggleHolidays() {
+    const el = document.getElementById('holidayPanel');
+    const show = el.style.display === 'none';
+    el.style.display = show ? 'block' : 'none';
+    if (show) renderHolidays(selectedHolYear);
+  }
+  function renderHolidays(year) {
+    selectedHolYear = year;
+    [2026, 2027, 2028].forEach(y => {
+      const btn = document.getElementById('holTab' + y);
+      if (btn) btn.classList.toggle('active', y === year);
+    });
+    const body = document.getElementById('holidayBody');
+    const data = HOLIDAY_DATA[year];
+    if (!body || !data) return;
+    const wdays = ['일','월','화','수','목','금','토'];
+    const today = new Date(); today.setHours(0,0,0,0);
+    const tipsHtml = data.tips.map(t => `<div style="font-size:11.5px; color:#8a5a19; background:#fbf5e8; border:1px solid #eadbc0; border-radius:10px; padding:7px 10px; margin-bottom:6px; line-height:1.45;">${t}</div>`).join('');
+    const rowsHtml = data.items.map(it => {
+      const [yy, mm, dd] = it.date.split('-').map(Number);
+      const dObj = new Date(yy, mm - 1, dd);
+      const wd = wdays[dObj.getDay()];
+      const diff = Math.round((dObj - today) / 86400000);
+      const tag = diff < 0 ? '지남' : (diff === 0 ? '오늘' : `D-${diff}`);
+      const isWeekend = dObj.getDay() === 0 || dObj.getDay() === 6;
+      const dateColor = diff < 0 ? '#9e958b' : '#c62828';
+      return `<div class="item-row">
+        <div>
+          <strong style="color:${dateColor};">${String(mm).padStart(2,'0')}/${String(dd).padStart(2,'0')} (${wd}) · ${it.name}</strong>
+          ${isWeekend ? '<div class="item-sub">주말과 겹침</div>' : ''}
+        </div>
+        <span class="pill-tag" style="${diff < 0 ? 'opacity:0.55;' : ''}">${tag}</span>
+      </div>`;
+    }).join('');
+    body.innerHTML = tipsHtml + rowsHtml;
   }
 
   function toggleCareStats() {
