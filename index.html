@@ -2318,10 +2318,11 @@ function renderCalendar() {
     const hasHol = dayEvts.some(e => e.kind === 'holiday');
     const isToday = (ds === '2026-11-29');
     let bg = 'transparent', col = 'var(--ink)', bdr = 'none';
-    if (hasMain) { bg = 'var(--accent-soft)'; col = 'var(--accent)'; }
+    if (hasMain && hasHol) { bg = '#fff1f2'; col = 'var(--red)'; bdr = '1.5px solid var(--accent)'; }
     else if (hasHol) { bg = '#fff1f2'; col = 'var(--red)'; }
+    else if (hasMain) { bg = 'var(--accent-soft)'; col = 'var(--accent)'; }
     if (isToday) { bdr = '1.5px solid var(--accent)'; }
-    if (selectedDate === ds) { bg = 'var(--accent)'; col = '#fff'; }
+    if (selectedDate === ds) { bg = hasHol ? '#c62828' : 'var(--accent)'; col = '#fff'; }
     const dot = dayEvts.length ? '•' : '';
     cells += `<div onclick="selectDay('${ds}')" style="cursor:pointer; padding:6px 0; border-radius:8px; background:${bg}; color:${col}; border:${bdr};">${d}${dot}</div>`;
   }
