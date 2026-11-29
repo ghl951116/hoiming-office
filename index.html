@@ -257,6 +257,65 @@
   .room-card-msg { font-size: 11px; }
   .team-label { font-size: 10px; padding: 3px 7px; }
 
+
+  .critter-wrap {
+    position: absolute;
+    pointer-events: none;
+    transform-origin: 50% 82%;
+    opacity: 0;
+    transition: opacity .25s ease;
+    z-index: 2;
+  }
+  .motion-on .critter-wrap { opacity: 1; }
+  .critter-patch {
+    position: absolute;
+    inset: 4% 8% 12% 8%;
+    border-radius: 50%;
+    filter: blur(4px);
+    opacity: 0.72;
+  }
+  .critter-head {
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    -webkit-mask-image: radial-gradient(ellipse 46% 46% at 50% 50%, #000 58%, transparent 96%);
+    mask-image: radial-gradient(ellipse 46% 46% at 50% 50%, #000 58%, transparent 96%);
+    transform-origin: 50% 82%;
+  }
+  .motion-on .critter-boss .critter-head { animation: animBoss 3.1s ease-in-out infinite; }
+  .motion-on .critter-rabbit .critter-head { animation: animRabbit 2.7s ease-in-out infinite; }
+  .motion-on .critter-cat .critter-head { animation: animCat 2.3s ease-in-out infinite; }
+  .motion-on .critter-dog .critter-head { animation: animDog 2.5s ease-in-out infinite; }
+  .motion-on .critter-bear .critter-head { animation: animBear 3.5s ease-in-out infinite; }
+
+  @keyframes animBoss {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(2px) rotate(-1.5deg); }
+    50% { transform: translateY(-1.5px) rotate(1.8deg); }
+    75% { transform: translateY(1.8px) rotate(-1deg); }
+  }
+  @keyframes animRabbit {
+    0%, 100% { transform: rotate(0deg) translateY(0); }
+    22% { transform: rotate(-4.2deg) translateY(-1px); }
+    50% { transform: rotate(4.2deg) translateY(0.5px); }
+    78% { transform: rotate(-2.5deg) translateY(-0.5px); }
+  }
+  @keyframes animCat {
+    0%, 100% { transform: translateY(0) scaleY(1); }
+    35% { transform: translateY(2.2px) scaleY(0.97) rotate(1.5deg); }
+    70% { transform: translateY(-1.5px) scaleY(1.02) rotate(-1.5deg); }
+  }
+  @keyframes animDog {
+    0%, 100% { transform: rotate(0deg) translateY(0); }
+    30% { transform: rotate(3.8deg) translateY(-1.5px); }
+    60% { transform: rotate(-2.2deg) translateY(1.5px); }
+  }
+  @keyframes animBear {
+    0%, 100% { transform: rotate(0deg) translateX(0); }
+    40% { transform: rotate(-3.2deg) translateX(-1.5px); }
+    80% { transform: rotate(3.2deg) translateX(1.5px); }
+  }
+
 </style>
 </head>
 <body class="motion-on">
@@ -2612,6 +2671,27 @@ renderCalendar();
       </div>`;
     }).join('');
   }
+
+
+function initCritters() {
+  const img = document.querySelector('.map-box img');
+  if (!img || !img.src) return;
+  document.querySelectorAll('.critter-wrap').forEach(function(wrap) {
+    const left = parseFloat(wrap.style.left);
+    const top = parseFloat(wrap.style.top);
+    const w = parseFloat(wrap.style.width);
+    const h = parseFloat(wrap.style.height);
+    const head = wrap.querySelector('.critter-head');
+    head.style.backgroundImage = 'url("' + img.src + '")';
+    const sx = (100 / w) * 100;
+    const sy = (100 / h) * 100;
+    head.style.backgroundSize = sx.toFixed(2) + '% ' + sy.toFixed(2) + '%';
+    const px = (left / (100 - w)) * 100;
+    const py = (top / (100 - h)) * 100;
+    head.style.backgroundPosition = px.toFixed(3) + '% ' + py.toFixed(3) + '%';
+  });
+}
+initCritters();
 
 </script>
 </body>
