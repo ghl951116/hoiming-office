@@ -335,20 +335,25 @@
     </div>
   </div>
 
-  <div class="nav-card">
-    <button class="nav-btn active" onclick="openTab('map', this)">🗺️ 맵</button>
-    <button class="nav-btn" onclick="openTab('meeting', this)">💬 회의실 <span class="badge">2</span></button>
-    <button class="nav-btn" onclick="openTab('dash', this)">📊 대시보드</button>
-    <button class="nav-btn" onclick="openTab('cal', this)">📅 스케줄팀</button>
-    <button class="nav-btn" onclick="openTab('routine', this)">🪄 비서팀</button>
-    <button class="nav-btn" onclick="openTab('shop', this)">✉️ 메일링팀</button>
+  <div class="nav-card" style="display:flex; flex-direction:column; gap:5px;">
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:4px;">
+      <button class="nav-btn active" onclick="openTab('map', this)">🗺️ 맵</button>
+      <button class="nav-btn" onclick="openTab('meeting', this)">💬 회의실 <span class="badge">2</span></button>
+      <button class="nav-btn" onclick="openTab('dash', this)">📊 대시보드</button>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:4px;">
+      <button class="nav-btn" style="font-size:10.5px; padding:6px 2px;" onclick="openTab('cal', this)">📅 스케줄팀</button>
+      <button class="nav-btn" style="font-size:10.5px; padding:6px 2px;" onclick="openTab('routine', this)">🪄 비서팀</button>
+      <button class="nav-btn" style="font-size:10.5px; padding:6px 2px;" onclick="openTab('shop', this)">✉️ 메일링팀</button>
+      <button class="nav-btn" style="font-size:10.5px; padding:6px 2px;" onclick="openTab('wellness', this)">🌿 웰니스팀</button>
+    </div>
   </div>
 
   <div id="tab-map" class="panel active">
 
     <div class="controls-row">
       <div class="pills-row">
-        <div class="stat-pill"><span class="green-dot"></span>가동 3부서</div>
+        <div class="stat-pill"><span class="green-dot"></span>가동 4부서</div>
         <div class="stat-pill">🐰 스케줄 · 메일링</div>
         <div class="stat-pill" id="clockPill">🕒 03:30</div>
       </div>
@@ -380,6 +385,7 @@
       <button class="team-label" style="left:30%; top:47%;" onclick="openRoom('schedule')"><span class="dot"></span>📅 스케줄팀</button>
       <button class="team-label" style="left:49%; top:37%;" onclick="openRoom('mailing')"><span class="dot"></span>✉️ 메일링팀</button>
       <button class="team-label" style="left:64%; top:43%;" onclick="openRoom('secretary')"><span class="dot"></span>🪄 비서팀</button>
+      <button class="team-label" style="left:52%; top:54%;" onclick="openRoom('wellness')"><span class="dot"></span>🌿 웰니스팀</button>
       <button class="team-label" style="left:73%; top:20%;" onclick="openRoom('boss')"><span class="dot"></span>대표 호이밍</button>
     </div>
     <div class="map-hint">라벨을 탭하면 스케줄팀 · 메일링팀 · 비서팀 상세 현황이 열립니다</div>
@@ -406,6 +412,13 @@
           <div class="enter-link">입장 →</div>
         </div>
         <div class="room-card-msg">최근 3개월 네이버 결제 6건 정리 끝! 오늘 09:30 GoingBus 채팅 삭제 대기 중이에요.</div>
+      </div>
+      <div class="room-card" onclick="openRoom('wellness')">
+        <div class="room-card-top">
+          <div class="room-card-title">🌿 웰니스팀 <span class="badge">5</span></div>
+          <div class="enter-link">입장 →</div>
+        </div>
+        <div class="room-card-msg">네일·속눈썹펌·미용실·세신·마법 최근 경과일과 6개월 주기를 관리 중이에요.</div>
       </div>
     </div>
   </div>
@@ -513,6 +526,12 @@
 
   </div>
 
+  <div id="tab-wellness" class="panel">
+    <div class="section-title">🌿 웰니스팀 · 자기관리 & 컨디션</div>
+    <div class="section-sub">Google 캘린더와 연동된 최근 6개월 자기관리 주기예요.</div>
+    <div class="card-box" id="wellnessTabBody"></div>
+  </div>
+
   <div class="modal-bg" id="modalBg" onclick="closeModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="modal-head">
@@ -536,6 +555,14 @@ const rooms = {
       ['🎭 대기 · 12/19 호두까기 인형 캘린더 등록', '확인 필요 — S석 2매(2623669575) 캘린더 추가 여부'],
       ['💳 대기 · 신한 국민내일배움 체크카드(9052)', '확인 필요 — 2026-11 만기, 유지·갱신·해지 선택'],
       ['📩 대기 · 탈퇴 문의 회신 & 이력관리 5곳', '확인 필요 — 리쿠르트ID(2,000P)·Epic·Calm·네이버 이력관리']
+    ]
+  },
+  wellness: {
+    title: '🌿 웰니스팀 · 자기관리 & 컨디션',
+    items: [
+      ['💅 네일 · 속눈썹펌 · 미용실', '캘린더 등록일 기준으로 마지막 시술 경과일과 시술 주기를 자동 계산해요'],
+      ['🛁 세신 · 🌸 마법', '최근 6개월 기록과 마지막 날로부터 지난 일수를 한눈에 확인해요'],
+      ['💡 자세히 보기', '상단 [🌿 웰니스팀] 탭이나 스케줄팀 [자기관리] 박스에서 전체 기록을 볼 수 있어요']
     ]
   },
   boss: {
@@ -570,6 +597,7 @@ function openTab(id, btn) {
   document.getElementById('tab-' + id).classList.add('active');
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
+  if (id === 'wellness') renderWellnessTab();
 }
 
 function toggleMotion() {
@@ -2847,6 +2875,14 @@ renderCalendar();
     }).join('');
   }
 
+
+function renderWellnessTab() {
+    const body = document.getElementById('wellnessTabBody');
+    const careBody = document.getElementById('careStatsBody');
+    if (!body) return;
+    if (typeof renderCareStats === 'function') renderCareStats();
+    if (careBody) body.innerHTML = careBody.innerHTML;
+  }
 
 function initCritters() {
   const img = document.querySelector('.map-wrap img');
