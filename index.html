@@ -340,8 +340,8 @@
     <button class="nav-btn" onclick="openTab('meeting', this)">💬 회의실 <span class="badge">2</span></button>
     <button class="nav-btn" onclick="openTab('dash', this)">📊 대시보드</button>
     <button class="nav-btn" onclick="openTab('cal', this)">📅 스케줄팀</button>
-    <button class="nav-btn" onclick="openTab('routine', this)">⚡ 루틴</button>
-    <button class="nav-btn" onclick="openTab('shop', this)">🛍️ 쇼핑·리뷰</button>
+    <button class="nav-btn" onclick="openTab('routine', this)">🪄 비서팀</button>
+    <button class="nav-btn" onclick="openTab('shop', this)">✉️ 메일링팀</button>
   </div>
 
   <div id="tab-map" class="panel active">
@@ -484,20 +484,34 @@
   </div>
 
   <div id="tab-routine" class="panel">
-    <div class="section-title">⚡ 자동 실행 루틴</div>
-    <div class="section-sub">호이밍이 정해진 시각에 자동으로 깨어나 처리할 일들이에요.</div>
+    <div class="section-title">🪄 비서팀 · 예약 작업 & 할 일</div>
+    <div class="section-sub">지금 본부에서는 비서팀 카드의 전체 내역이에요.</div>
+    <div class="card-box" style="margin-bottom:10px;">
+      <div style="font-size:12px; font-weight:800; color:var(--muted); margin-bottom:6px;">예약된 자동 실행 (5건)</div>
+      <div class="item-row"><div><strong>⏰ 내일(11/30) 09:30 · GoingBus 계정 삭제 채팅</strong><div class="item-sub">메일 회신 확인 후 상담원 채팅 재시도</div></div><span class="pill-tag">내일</span></div>
+      <div class="item-row"><div><strong>🔄 매일 08:30 · 호이밍 오피스 캘린더 동기화</strong><div class="item-sub">구글 캘린더·My Tasks 갱신 및 미완료 리마인드</div></div><span class="pill-tag">매일</span></div>
+      <div class="item-row"><div><strong>💾 12/12 (토) 10:00 · Google 저장공간(13GB) 정리</strong><div class="item-sub">결혼식 영상·치앙마이·웨딩스냅 정리 안내</div></div><span class="pill-tag">예약</span></div>
+      <div class="item-row"><div><strong>📦 12/18 (금) 18:00 · YUERE 후디 배송 확인</strong><div class="item-sub">주문 20261126-0001642 발송 체크</div></div><span class="pill-tag">예약</span></div>
+      <div class="item-row"><div><strong>📝 12/19 (토) 20:00 · KBS한국어능력시험 준비물</strong><div class="item-sub">수험표·신분증·B/2B 연필·09:30 입실 알림</div></div><span class="pill-tag">예약</span></div>
+    </div>
     <div class="card-box">
-      <div class="item-row"><div><strong>오늘 09:30 · GoingBus 계정 삭제 채팅</strong><div class="item-sub">상담원 오픈 시간에 맞춰 채팅으로 삭제 요청 진행</div></div><span class="pill-tag">오늘</span></div>
-      <div class="item-row"><div><strong>12/12 10:00 · Google 저장공간 정리 안내</strong><div class="item-sub">배우자 공유 폴더 속 13.13GB 영상(결혼식·치앙마이·웨딩스냅)</div></div><span class="pill-tag">예약</span></div>
-      <div class="item-row"><div><strong>12/18 18:00 · YUERE 후디 배송 확인</strong><div class="item-sub">주문번호 20261126-0001642 발송 여부 확인</div></div><span class="pill-tag">예약</span></div>
-      <div class="item-row"><div><strong>12/19 20:00 · 한국어 시험 준비물 알림</strong><div class="item-sub">신분증·수험표·컴퓨터용 사인펜·금구중학교 위치 안내</div></div><span class="pill-tag">예약</span></div>
+      <div style="font-size:12px; font-weight:800; color:var(--muted); margin-bottom:6px;">회경 님 확인 대기 (3건)</div>
+      <div class="item-row"><div><strong>🎭 12/19 호두까기 인형 캘린더 등록</strong><div class="item-sub">S석 2매(예매번호 2623669575) 캘린더 추가 여부</div></div><span class="pill-tag">대기</span></div>
+      <div class="item-row"><div><strong>💳 신한 국민내일배움 체크카드(9052)</strong><div class="item-sub">2026-11 만기 · 유지·갱신·해지 선택</div></div><span class="pill-tag">대기</span></div>
+      <div class="item-row"><div><strong>📩 탈퇴 문의 회신 & 이력관리 5곳</strong><div class="item-sub">리쿠르트ID(2,000P)·Epic·Calm·네이버 이력관리</div></div><span class="pill-tag">대기</span></div>
     </div>
   </div>
 
   <div id="tab-shop" class="panel">
-    <div class="section-title">🛍️ 쇼핑 · 리뷰</div>
-    <div class="section-sub">배송 대기와 적립 가능한 네이버 리뷰 현황이에요.</div>
+    <div class="section-title">✉️ 메일링팀 · 메일 정리 & 탈퇴</div>
+    <div class="section-sub">메일함 대청소, 결제 내역, 탈퇴 진행 현황이에요.</div>
+    <div class="card-box" style="margin-bottom:10px;">
+      <div class="item-row"><div><strong>🧹 메일함 대청소</strong><div class="item-sub">Gmail·네이버 12,500+통 정리 완료 · 최근 3개월 결제 6건(113,400원)</div></div><span class="pill-tag">완료</span></div>
+      <div class="item-row"><div><strong>✅ 완료된 탈퇴 (40+곳)</strong><div class="item-sub">TVING·강남언니·OpenWork·VSCO·CapCut·Dropbox·Adobe·Polaris·무주·카카오 다수</div></div><span class="pill-tag">완료</span></div>
+      <div class="item-row"><div><strong>⏳ 회신·처리 대기</strong><div class="item-sub">GoingBus(내일 09:30)·Epic Games·Calm·리쿠르트ID·네이버 이력관리 5곳</div></div><span class="pill-tag">대기</span></div>
+    </div>
     <div class="card-box">
+      <div style="font-size:12px; font-weight:800; color:var(--muted); margin-bottom:6px;">쇼핑 · 리뷰</div>
       <div class="item-row"><div><strong>📦 YUERE 후디</strong><div class="item-sub">주문 20261126-0001642 · 12/18 순차 발송 예정</div></div><span class="pill-tag">추적중</span></div>
       <div class="item-row"><div><strong>✍️ 네이버 쇼핑 작성 가능 리뷰 8건</strong><div class="item-sub">일반 2건 + 한달사용리뷰 6건 (우리집 가훈 276 12/01 마감)</div></div><strong>최대 850원</strong></div>
     </div>
