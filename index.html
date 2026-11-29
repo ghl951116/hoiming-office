@@ -493,8 +493,6 @@ function getTodayKSTStr() {
 
 function buildScheduleRoomItems() {
   const todayStr = getTodayKSTStr();
-  const curYM = todayStr.slice(0, 7);
-  const curMonthNum = parseInt(todayStr.slice(5, 7), 10);
   const todayDate = new Date(todayStr + 'T00:00:00+09:00');
   const dayNames = ['일','월','화','수','목','금','토'];
 
@@ -502,43 +500,34 @@ function buildScheduleRoomItems() {
     return e.kind === 'main' && e.tag !== '생신' && !(e.title || '').includes('생일');
   };
 
-  // 1. 해당월 주요 일정
-  const monthItems = gcalEvents.filter(function(e) {
-    return e.date.startsWith(curYM) && isMainNonBday(e) && !(e.title || '').includes('초과');
-  });
-  const monthText = monthItems.length
-    ? monthItems.map(function(e) { return e.date.slice(5).replace('-', '/') + ' ' + e.title; }).join(' · ')
-    : '등록된 주요 일정 없음';
-
-  // 2. 가장 빠른 디데이 일정 (최대 3건)
+  // 1. 가장 빠른 디데이 일정 (최대 3건, 각 한 줄씩)
   const upcoming = gcalEvents.filter(function(e) {
     return e.date >= todayStr && isMainNonBday(e) && e.tag !== '완료';
   }).slice(0, 3);
-  const ddayText = upcoming.length
+
+  const rows = upcoming.length
     ? upcoming.map(function(e) {
         const dt = new Date(e.date + 'T00:00:00+09:00');
         const diff = Math.round((dt - todayDate) / 86400000);
         const dBadge = diff === 0 ? 'D-Day' : 'D-' + diff;
         const dw = dayNames[dt.getDay()];
-        return e.date.slice(5).replace('-', '/') + '(' + dw + ') ' + e.title + ' · ' + dBadge;
-      }).join(' / ')
-    : '예정된 일정 없음';
+        const mmdd = e.date.slice(5).replace('-', '/');
+        return [mmdd + ' (' + dw + ') · ' + dBadge, e.title + ' (' + e.sub + ')'];
+      })
+    : [['예정된 일정', '예정된 일정 없음']];
 
-  // 3. 미완료 일정 (기한 지난 My Tasks 미완료)
+  // 2. 미완료 일정 (기한 지난 My Tasks 미완료)
   const overdue = gcalEvents.filter(function(e) {
     return e.sub === 'Google My Tasks' && e.tag === '예정' && e.date < todayStr;
   });
   const overdueText = overdue.length
     ? '<span style="color:var(--red);font-weight:700;">' + overdue.map(function(e) {
         return e.date.slice(5).replace('-', '/') + ' ' + e.title;
-      }).join(' · ') + '</span>'
+      }).join('<br>') + '</span>'
     : '없음 (모두 완료!)';
 
-  return [
-    [curMonthNum + '월 주요 일정', monthText],
-    ['가장 빠른 디데이 일정', ddayText],
-    ['미완료 일정', overdueText]
-  ];
+  rows.push(['미완료 일정', overdueText]);
+  return rows;
 }
 
 function openRoom(key) {
