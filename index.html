@@ -426,7 +426,7 @@ const rooms = {
   secretary: {
     title: '🪄 비서팀 · 예약 작업 & 할 일',
     items: [
-      ['⏰ 오늘 09:30 · GoingBus 계정 삭제 채팅', '예약 실행 — 상담원 오픈 시간 맞춰 탈퇴 요청'],
+      ['⏰ 내일(11/30) 09:30 · GoingBus 계정 삭제 채팅', '예약 실행 — 메일 회신 확인 후 상담원 재시도'],
       ['🔄 매일 08:30 · 호이밍 오피스 캘린더 동기화', '예약 실행 — 구글 캘린더·My Tasks 갱신 및 미완료 리마인드'],
       ['💾 12/12 (토) 10:00 · Google 저장공간(13GB) 정리', '예약 실행 — 결혼식 영상·치앙마이·웨딩스냅 정리 안내'],
       ['📦 12/18 (금) 18:00 · YUERE 후디 배송 확인', '예약 실행 — 주문 20261126-0001642 발송 체크'],
@@ -482,10 +482,70 @@ function toggleDark() {
   document.getElementById('darkBtn').textContent = d ? '🌙' : '☀️';
 }
 
+function getTodayKSTStr() {
+  const now = new Date();
+  const kst = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Seoul' }));
+  const y = kst.getFullYear();
+  const m = String(kst.getMonth() + 1).padStart(2, '0');
+  const d = String(kst.getDate()).padStart(2, '0');
+  return y + '-' + m + '-' + d;
+}
+
+function buildScheduleRoomItems() {
+  const todayStr = getTodayKSTStr();
+  const curYM = todayStr.slice(0, 7);
+  const curMonthNum = parseInt(todayStr.slice(5, 7), 10);
+  const todayDate = new Date(todayStr + 'T00:00:00+09:00');
+  const dayNames = ['일','월','화','수','목','금','토'];
+
+  const isMainNonBday = function(e) {
+    return e.kind === 'main' && e.tag !== '생신' && !(e.title || '').includes('생일');
+  };
+
+  // 1. 해당월 주요 일정
+  const monthItems = gcalEvents.filter(function(e) {
+    return e.date.startsWith(curYM) && isMainNonBday(e) && !(e.title || '').includes('초과');
+  });
+  const monthText = monthItems.length
+    ? monthItems.map(function(e) { return e.date.slice(5).replace('-', '/') + ' ' + e.title; }).join(' · ')
+    : '등록된 주요 일정 없음';
+
+  // 2. 가장 빠른 디데이 일정 (최대 3건)
+  const upcoming = gcalEvents.filter(function(e) {
+    return e.date >= todayStr && isMainNonBday(e) && e.tag !== '완료';
+  }).slice(0, 3);
+  const ddayText = upcoming.length
+    ? upcoming.map(function(e) {
+        const dt = new Date(e.date + 'T00:00:00+09:00');
+        const diff = Math.round((dt - todayDate) / 86400000);
+        const dBadge = diff === 0 ? 'D-Day' : 'D-' + diff;
+        const dw = dayNames[dt.getDay()];
+        return e.date.slice(5).replace('-', '/') + '(' + dw + ') ' + e.title + ' · ' + dBadge;
+      }).join(' / ')
+    : '예정된 일정 없음';
+
+  // 3. 미완료 일정 (기한 지난 My Tasks 미완료)
+  const overdue = gcalEvents.filter(function(e) {
+    return e.sub === 'Google My Tasks' && e.tag === '예정' && e.date < todayStr;
+  });
+  const overdueText = overdue.length
+    ? '<span style="color:var(--red);font-weight:700;">' + overdue.map(function(e) {
+        return e.date.slice(5).replace('-', '/') + ' ' + e.title;
+      }).join(' · ') + '</span>'
+    : '없음 (모두 완료!)';
+
+  return [
+    [curMonthNum + '월 주요 일정', monthText],
+    ['가장 빠른 디데이 일정', ddayText],
+    ['미완료 일정', overdueText]
+  ];
+}
+
 function openRoom(key) {
   const r = rooms[key];
-  document.getElementById('modalTitle').textContent = r.title;
-  document.getElementById('modalBody').innerHTML = r.items.map(function(it) {
+  document.getElementById('modalTitle').textContent = key === 'schedule' ? '📅 스케줄팀 · 캘린더' : r.title;
+  const items = key === 'schedule' ? buildScheduleRoomItems() : r.items;
+  document.getElementById('modalBody').innerHTML = items.map(function(it) {
     return '<div class="item-row"><div><strong>' + it[0] + '</strong><div class="item-sub">' + it[1] + '</div></div></div>';
   }).join('');
   document.getElementById('modalBg').classList.add('open');
