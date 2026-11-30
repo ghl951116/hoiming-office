@@ -2989,10 +2989,10 @@ function openWorkoutModal(ds) {
     document.getElementById('modalBody').innerHTML =
       '<div style="display:flex; flex-direction:column; gap:10px; padding-top:4px;">' +
         '<div style="display:flex; flex-wrap:wrap; gap:6px;">' +
-          '<button type="button" onclick="pickWorkoutPreset('유산소', '20:45', '21:15')" style="border:1px solid #dfd3c0; background:#faf5ec; border-radius:999px; padding:5px 10px; font-size:12px; cursor:pointer;">🏃 유산소 30분</button>' +
-          '<button type="button" onclick="pickWorkoutPreset('유산소 + 사우나', '20:45', '22:30')" style="border:1px solid #dfd3c0; background:#faf5ec; border-radius:999px; padding:5px 10px; font-size:12px; cursor:pointer;">🧖‍♀️ 유산소+사우나</button>' +
-          '<button type="button" onclick="pickWorkoutPreset('근력 + 유산소', '20:45', '21:45')" style="border:1px solid #dfd3c0; background:#faf5ec; border-radius:999px; padding:5px 10px; font-size:12px; cursor:pointer;">💪 근력+유산소</button>' +
-          '<button type="button" onclick="pickWorkoutPreset('사우나만', '21:15', '22:30')" style="border:1px solid #dfd3c0; background:#faf5ec; border-radius:999px; padding:5px 10px; font-size:12px; cursor:pointer;">♨️ 사우나만</button>' +
+          '<button type="button" onclick="pickWorkoutPreset(\'유산소\', \'20:45\', \'21:15\')" style="border:1px solid #dfd3c0; background:#faf5ec; border-radius:999px; padding:5px 10px; font-size:12px; cursor:pointer;">🏃 유산소 30분</button>' +
+          '<button type="button" onclick="pickWorkoutPreset(\'유산소 + 사우나\', \'20:45\', \'22:30\')" style="border:1px solid #dfd3c0; background:#faf5ec; border-radius:999px; padding:5px 10px; font-size:12px; cursor:pointer;">🧖‍♀️ 유산소+사우나</button>' +
+          '<button type="button" onclick="pickWorkoutPreset(\'근력 + 유산소\', \'20:45\', \'21:45\')" style="border:1px solid #dfd3c0; background:#faf5ec; border-radius:999px; padding:5px 10px; font-size:12px; cursor:pointer;">💪 근력+유산소</button>' +
+          '<button type="button" onclick="pickWorkoutPreset(\'사우나만\', \'21:15\', \'22:30\')" style="border:1px solid #dfd3c0; background:#faf5ec; border-radius:999px; padding:5px 10px; font-size:12px; cursor:pointer;">♨️ 사우나만</button>' +
         '</div>' +
         '<div>' +
           '<div style="font-size:12px; font-weight:700; margin-bottom:4px;">운동 종류</div>' +
@@ -3110,7 +3110,7 @@ function renderWorkoutCard() {
         ? (entry.mins > 0 ? entry.mins + '분' : '✓')
         : (isClosed ? '휴' : (isPlanned ? '예정' : ''));
       gridCells.push(
-        '<button type="button" onclick="openWorkoutModal('' + ds + '')" ' +
+        '<button type="button" onclick="openWorkoutModal(\'' + ds + '\')" ' +
         'style="border:' + border + '; background:' + bg + '; color:' + color + '; border-radius:10px; padding:6px 2px; font-size:12px; font-weight:700; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:42px; line-height:1.1;">' +
           '<span>' + day + '</span>' +
           '<span style="font-size:10px; font-weight:600; opacity:' + (isChecked ? '1' : '0.75') + '; margin-top:2px;">' + subLabel + '</span>' +
@@ -3126,7 +3126,7 @@ function renderWorkoutCard() {
           const timeStr = (it.start && it.end) ? it.start + '~' + it.end : '';
           const minsStr = it.mins > 0 ? it.mins + '분' : '';
           const meta = [timeStr, minsStr].filter(Boolean).join(' · ');
-          return '<div onclick="openWorkoutModal('' + d + '')" style="cursor:pointer; padding:8px 10px; background:#faf5ec; border:1px solid #eadfcd; border-radius:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+          return '<div onclick="openWorkoutModal(\'' + d + '\')" style="cursor:pointer; padding:8px 10px; background:#faf5ec; border:1px solid #eadfcd; border-radius:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
             '<div>' +
               '<div style="font-size:12.5px; font-weight:700; color:var(--text);">' + dLabel + ' · ' + (it.type || '운동') + '</div>' +
               '<div style="font-size:11.5px; color:var(--muted);">' + [meta, it.memo].filter(Boolean).join(' · ') + '</div>' +
