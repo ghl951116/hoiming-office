@@ -536,6 +536,9 @@
   </div>
 
   <div id="tab-wellness" class="panel">
+    <div class="section-title">⚖️ 12월 몸무게 목표</div>
+    <div class="section-sub">12/1 시작 50.1kg → 12/31 목표 45.0kg (-5.1kg) 진행 현황이에요.</div>
+    <div class="card-box" id="weightCard" style="margin-bottom:14px;"></div>
     <div class="section-title">🌿 웰니스팀 · 운동 & 이용권</div>
     <div class="section-sub">등록한 이용권 정보와 12월 출석·운동 일지를 관리해요.</div>
     <div class="card-box" id="workoutCard"></div>
@@ -3179,7 +3182,95 @@ function renderWorkoutCard() {
       '</div>';
   }
 
+const WEIGHT_STORAGE_KEY = 'hoiming_weight_2026_12_v1';
+
+function getWeightLogs() {
+    try {
+      const raw = localStorage.getItem(WEIGHT_STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+      return { '2026-12-01': 50.1 };
+    } catch (e) {
+      return { '2026-12-01': 50.1 };
+    }
+  }
+
+function saveWeightLogs(map) {
+    try {
+      localStorage.setItem(WEIGHT_STORAGE_KEY, JSON.stringify(map));
+    } catch (e) {}
+  }
+
+function openWeightModal() {
+    const logs = getWeightLogs();
+    const dates = Object.keys(logs).sort();
+    const latest = dates.length ? logs[dates[dates.length - 1]] : 50.1;
+    const today = '2026-12-01';
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    const defDate = (y === 2026 && m === '12') ? (y + '-' + m + '-' + day) : today;
+    document.getElementById('modalTitle').textContent = '⚖️ 몸무게 기록';
+    document.getElementById('modalBody').innerHTML =
+      '<div style="display:flex; flex-direction:column; gap:10px; padding-top:4px;">' +
+        '<div>' +
+          '<div style="font-size:12px; font-weight:700; margin-bottom:4px;">날짜</div>' +
+          '<input id="wtDate" type="date" value="' + defDate + '" min="2026-12-01" max="2026-12-31" style="width:100%; box-sizing:border-box; padding:9px 10px; border:1px solid #dfd3c0; border-radius:10px; font-size:13px; background:#fffdf9;" />' +
+        '</div>' +
+        '<div>' +
+          '<div style="font-size:12px; font-weight:700; margin-bottom:4px;">몸무게 (kg)</div>' +
+          '<input id="wtVal" type="number" step="0.1" value="' + latest + '" placeholder="예: 49.5" style="width:100%; box-sizing:border-box; padding:9px 10px; border:1px solid #dfd3c0; border-radius:10px; font-size:13px; background:#fffdf9;" />' +
+        '</div>' +
+        '<button type="button" onclick="saveWeightEntry()" style="width:100%; padding:10px; border:none; background:#7d9b76; color:#ffffff; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer;">저장하기 ✓</button>' +
+      '</div>';
+    document.getElementById('modalBg').classList.add('open');
+  }
+
+function saveWeightEntry() {
+    const dt = document.getElementById('wtDate').value;
+    const val = parseFloat(document.getElementById('wtVal').value);
+    if (!dt || isNaN(val)) return;
+    const logs = getWeightLogs();
+    logs[dt] = Math.round(val * 10) / 10;
+    saveWeightLogs(logs);
+    document.getElementById('modalBg').classList.remove('open');
+    renderWeightCard();
+  }
+
+function renderWeightCard() {
+    const box = document.getElementById('weightCard');
+    if (!box) return;
+    const startW = 50.1;
+    const goalW = 45.0;
+    const totalDrop = startW - goalW;
+    const logs = getWeightLogs();
+    const dates = Object.keys(logs).sort();
+    const curW = dates.length ? logs[dates[dates.length - 1]] : startW;
+    const lost = Math.round((startW - curW) * 10) / 10;
+    const remain = Math.round((curW - goalW) * 10) / 10;
+    const pct = Math.max(0, Math.min(100, Math.round((lost / totalDrop) * 100)));
+
+    const listHtml = dates.slice().reverse().slice(0, 6).map(function(d) {
+      return '<span style="background:#faf5ec; border:1px solid #e7dccb; border-radius:999px; padding:4px 9px; font-size:11.5px;">' +
+        d.slice(5).replace('-', '/') + ' <b>' + logs[d].toFixed(1) + 'kg</b>' +
+      '</span>';
+    }).join('');
+
+    box.innerHTML =
+      '<div class="item-row" style="flex-direction:column; align-items:stretch; gap:10px;">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+          '<div><strong>⚖️ 12/1 시작 50.1kg → 12/31 목표 45.0kg</strong><div class="item-sub">현재 ' + curW.toFixed(1) + 'kg · 목표까지 ' + (remain > 0 ? remain.toFixed(1) + 'kg 남음' : '🎉 목표 달성!') + '</div></div>' +
+          '<button type="button" onclick="openWeightModal()" style="border:1px solid #dfd3c0; background:#faf5ec; border-radius:999px; padding:6px 11px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap;">+ 몸무게 기록</button>' +
+        '</div>' +
+        '<div style="background:#efe6d8; border-radius:999px; height:8px; overflow:hidden;">' +
+          '<div style="width:' + pct + '%; height:100%; background:#a98b67; border-radius:999px; transition:width .3s;"></div>' +
+        '</div>' +
+        '<div style="display:flex; flex-wrap:wrap; gap:6px;">' + listHtml + '</div>' +
+      '</div>';
+  }
+
 function renderWellnessTab() {
+  renderWeightCard();
     if (typeof renderWorkoutCard === 'function') renderWorkoutCard();
     const body = document.getElementById('wellnessTabBody');
     const careBody = document.getElementById('careStatsBody');
