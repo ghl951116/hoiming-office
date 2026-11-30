@@ -2918,6 +2918,31 @@ renderCalendar();
   }
 
 
+const WORKOUT_STORAGE_KEY = 'hoiming_o2spa_2026_12_checks_v1';
+
+function getWorkoutChecks() {
+    try {
+      const raw = localStorage.getItem(WORKOUT_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+function saveWorkoutChecks(map) {
+    try {
+      localStorage.setItem(WORKOUT_STORAGE_KEY, JSON.stringify(map));
+    } catch (e) {}
+  }
+
+function toggleWorkoutDay(ds) {
+    const map = getWorkoutChecks();
+    if (map[ds]) delete map[ds];
+    else map[ds] = true;
+    saveWorkoutChecks(map);
+    renderWorkoutCard();
+  }
+
 function renderWorkoutCard() {
     const box = document.getElementById('workoutCard');
     if (!box) return;
@@ -2928,14 +2953,17 @@ function renderWorkoutCard() {
       end: '2026-12-31',
       fee: 70000,
       goal: 8,
-      unitPrice: 10000,
-      closed: '12/29 (화) 정기휴무'
+      closed: '2026-12-29'
     };
+    const checks = getWorkoutChecks();
     const kw = /오투|헬스|운동|사우나|스파|PT|필라테스|요가|러닝|수영|짐/i;
-    const hits = (typeof gcalEvents !== 'undefined' ? gcalEvents : []).filter(function(e) {
+    const calHits = (typeof gcalEvents !== 'undefined' ? gcalEvents : []).filter(function(e) {
       return e.date >= pass.start && e.date <= pass.end && kw.test(e.title || '') && !/결제/.test(e.title || '');
-    }).sort(function(a, b) { return a.date.localeCompare(b.date); });
-    const count = hits.length;
+    }).map(function(e) { return e.date; });
+
+    const allCheckedSet = new Set(Object.keys(checks).filter(function(k) { return checks[k]; }).concat(calHits));
+    const sortedDates = Array.from(allCheckedSet).sort();
+    const count = sortedDates.length;
     const pct = Math.min(100, Math.round((count / pass.goal) * 100));
     const avgCost = count > 0 ? Math.round(pass.fee / count).toLocaleString() + '원/회' : '출석 시작 전';
     const remain = Math.max(0, 7 - count);
@@ -2944,11 +2972,54 @@ function renderWorkoutCard() {
       : count === 7
         ? '👏 딱 본전 달성! 1번만 더 가면 이득이에요'
         : '본전(7회)까지 ' + remain + '회 · 목표(8회)까지 ' + (pass.goal - count) + '회 남음';
-    const hitRows = hits.length
-      ? '<div style="margin-top:6px; font-size:11.5px; color:var(--muted);">출석 기록: ' + hits.map(function(h) { return h.date.slice(5).replace('-', '/') + ' ' + h.title; }).join(' · ') + '</div>'
-      : '<div style="margin-top:6px; font-size:11.5px; color:var(--muted);">캘린더에 "오투", "헬스", "운동" 등으로 적으시면 자동으로 횟수가 올라가요!</div>';
+
+    const dayNames = ['일','월','화','수','목','금','토'];
+    const gridCells = [];
+    // 2026-12-01 is Tuesday (getDay() = 2) -> add 2 empty slots (Sun, Mon)
+    for (let b = 0; b < 2; b++) {
+      gridCells.push('<div></div>');
+    }
+    for (let day = 1; day <= 31; day++) {
+      const dd = String(day).padStart(2, '0');
+      const ds = '2026-12-' + dd;
+      const dw = new Date(ds + 'T00:00:00+09:00').getDay();
+      const isChecked = allCheckedSet.has(ds);
+      const isClosed = (ds === pass.closed);
+      const isPlanned = (ds === '2026-12-01' || ds === '2026-12-03');
+      let bg = '#faf5ec';
+      let border = '1px solid #e7dccb';
+      let color = '#4b4036';
+      if (isClosed) {
+        bg = '#f6ece9';
+        color = '#b27a72';
+      }
+      if (isPlanned && !isChecked) {
+        border = '1.5px dashed #a98b67';
+      }
+      if (isChecked) {
+        bg = '#7d9b76';
+        border = '1px solid #6b8864';
+        color = '#ffffff';
+      }
+      const subLabel = isChecked ? '✓' : (isClosed ? '휴' : (isPlanned ? '예정' : ''));
+      gridCells.push(
+        '<button type="button" onclick="toggleWorkoutDay('' + ds + '')" ' +
+        'style="border:' + border + '; background:' + bg + '; color:' + color + '; border-radius:10px; padding:6px 2px; font-size:12px; font-weight:700; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:40px; line-height:1.1;">' +
+          '<span>' + day + '</span>' +
+          '<span style="font-size:10px; font-weight:600; opacity:' + (isChecked ? '1' : '0.75') + '; margin-top:2px;">' + subLabel + '</span>' +
+        '</button>'
+      );
+    }
+
+    const hitText = sortedDates.length
+      ? '출석일: ' + sortedDates.map(function(d) {
+          const dt = new Date(d + 'T00:00:00+09:00');
+          return d.slice(5).replace('-', '/') + '(' + dayNames[dt.getDay()] + ')';
+        }).join(', ')
+      : '아직 체크한 날이 없어요. 다녀오신 날을 눌러 체크해 주세요!';
+
     box.innerHTML =
-      '<div class="item-row" style="flex-direction:column; align-items:stretch; gap:8px;">' +
+      '<div class="item-row" style="flex-direction:column; align-items:stretch; gap:10px;">' +
         '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
           '<div><strong>🏋️ ' + pass.place + '</strong><div class="item-sub">' + pass.plan + ' · 12/1~12/31 · ' + pass.fee.toLocaleString() + '원</div></div>' +
           '<span class="pill-tag">' + count + ' / ' + pass.goal + '회</span>' +
@@ -2960,8 +3031,14 @@ function renderWorkoutCard() {
           '<span>' + statusText + '</span>' +
           '<span style="color:var(--muted);">' + avgCost + '</span>' +
         '</div>' +
-        '<div style="font-size:11.5px; color:var(--muted);">운영: 헬스 평일 06~22시 · 주말 09~21시 · ' + pass.closed + '</div>' +
-        hitRows +
+        '<div style="font-size:11.5px; color:var(--muted);">루틴: 이번 주 화·목 20:45 유산소 → 21:15~22:30 사우나 (점선 표시) · 12/29(화) 휴무</div>' +
+        '<div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:5px; text-align:center; font-size:11px; color:var(--muted); margin-top:2px;">' +
+          '<div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>' +
+        '</div>' +
+        '<div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:5px;">' +
+          gridCells.join('') +
+        '</div>' +
+        '<div style="font-size:11.5px; color:var(--muted);">' + hitText + '</div>' +
       '</div>';
   }
 
