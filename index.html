@@ -390,14 +390,13 @@
     </div>
     <div class="map-hint">라벨을 탭하면 스케줄팀 · 메일링팀 · 비서팀 상세 현황이 열립니다</div>
 
-    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 11/30 (월)</div>
+    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/1 (화)</div>
     <div class="card-box" id="todayBriefBox" style="margin-bottom:14px;">
-      <div class="item-row"><div><strong>💳 오늘 할 일 · 오투 결제하기</strong><div class="item-sub">My Tasks 오늘 기한 (어제 밤 23:21 등록)</div></div><span class="pill-tag">오늘</span></div>
-      <div class="item-row"><div><strong>📝 오늘 할 일 · 한국어 공부 시작하기 ~</strong><div class="item-sub">11/30 종일 · 12/20 KBS한국어능력시험 대비</div></div><span class="pill-tag">오늘</span></div>
-      <div class="item-row"><div><strong>⏰ 어제(11/29) 기한 지남 · 1~10 초과(9)</strong><div class="item-sub">완료하셨으면 체크해 둘까요?</div></div><span class="pill-tag">확인필요</span></div>
-      <div class="item-row"><div><strong>🧹 09:30 GoingBus 계정 삭제</strong><div class="item-sub">메일 회신 확인 후 상담원 채팅 재시도 예정</div></div><span class="pill-tag">자동진행</span></div>
-      <div class="item-row"><div><strong>💳 신한 국민내일배움 체크카드(9052)</strong><div class="item-sub">2026-11 만기 마지막 날 · 유지/갱신/해지 확인</div></div><span class="pill-tag">확인필요</span></div>
-      <div class="item-row"><div><strong>✅ 간밤 정리 완료 · 이투스 &amp; Stack Overflow</strong><div class="item-sub">이투스 통합탈퇴 · Stack Exchange 프로필 삭제 확인</div></div><span class="pill-tag">완료</span></div>
+      <div class="item-row"><div><strong>🌙 오늘(12/1) 일정 · 6~8 초과(2)</strong><div class="item-sub">20:00 퇴근 후 중흥오투스파 첫날! (20:45 유산소 + 사우나 예정)</div></div><span class="pill-tag">오늘</span></div>
+      <div class="item-row"><div><strong>📝 어제 기한 지남 · 한국어 공부 시작하기 ~</strong><div class="item-sub">11/30 할 일이 아직 미완료예요 (오투 결제·11/29 초과는 완료!)</div></div><span class="pill-tag">확인</span></div>
+      <div class="item-row"><div><strong>🧘 Calm 계정 회신 · 이메일 없음</strong><div class="item-sub">ghl951116@gmail.com 계정이 없다고 해 다른 이메일로 찾아볼지 답장이 필요해요</div></div><span class="pill-tag">결정필요</span></div>
+      <div class="item-row"><div><strong>✅ 간밤 처리 · Epic 삭제 확정 &amp; 당근영어·IT버팀목·행복나눔재단 완료</strong><div class="item-sub">Epic은 14일 내 자동 파기 예정 (재로그인만 주의!)</div></div><span class="pill-tag">완료</span></div>
+      <div class="item-row"><div><strong>☀️ 나주 빛가람동 날씨</strong><div class="item-sub">오전 9°C 흐림 → 낮 최고 18°C 맑음 (최저 6°C · 미세먼지 좋음/보통)</div></div><span class="pill-tag">18°/6°</span></div>
     </div>
 
     <div class="sub-heading">지금 본부에서는</div>
@@ -1863,20 +1862,6 @@ const gcalEvents = [
     "kind": "main"
   },
   {
-    "date": "2026-11-29",
-    "title": "1~10 초과(9)",
-    "sub": "Google My Tasks",
-    "tag": "예정",
-    "kind": "main"
-  },
-  {
-    "date": "2026-11-30",
-    "title": "오투 결제하기",
-    "sub": "Google My Tasks",
-    "tag": "예정",
-    "kind": "main"
-  },
-  {
     "date": "2026-11-30",
     "title": "한국어 공부 시작하기 ~",
     "sub": "Google My Tasks",
@@ -1885,7 +1870,7 @@ const gcalEvents = [
   },
   {
     "date": "2026-12-01",
-    "title": "6~9 초과(3)",
+    "title": "6~8 초과(2)",
     "sub": "Google My Tasks",
     "tag": "예정",
     "kind": "main"
@@ -1899,7 +1884,7 @@ const gcalEvents = [
   },
   {
     "date": "2026-12-03",
-    "title": "6~9 초과(3)",
+    "title": "6~8 초과(2)",
     "sub": "Google My Tasks",
     "tag": "예정",
     "kind": "main"
@@ -2381,7 +2366,7 @@ function renderCalendar() {
     const dayEvts = monthEvts.filter(e => e.date === ds);
     const hasMain = dayEvts.some(e => e.kind === 'main');
     const hasHol = dayEvts.some(e => e.kind === 'holiday');
-    const isToday = (ds === '2026-11-30');
+    const isToday = (ds === '2026-12-01');
     let bg = 'transparent', col = 'var(--ink)', bdr = 'none';
     if (hasMain && hasHol) { bg = '#fff1f2'; col = 'var(--red)'; bdr = '1.5px solid var(--accent)'; }
     else if (hasHol) { bg = '#fff1f2'; col = 'var(--red)'; }
