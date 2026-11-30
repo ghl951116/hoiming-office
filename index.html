@@ -2919,27 +2919,128 @@ renderCalendar();
 
 
 const WORKOUT_STORAGE_KEY = 'hoiming_o2spa_2026_12_checks_v1';
+const WORKOUT_LOGS_KEY = 'hoiming_o2spa_2026_12_logs_v1';
+let activeWorkoutDate = null;
 
-function getWorkoutChecks() {
+function getWorkoutLogs() {
     try {
-      const raw = localStorage.getItem(WORKOUT_STORAGE_KEY);
-      return raw ? JSON.parse(raw) : {};
+      const rawLogs = localStorage.getItem(WORKOUT_LOGS_KEY);
+      if (rawLogs) return JSON.parse(rawLogs);
+      // migrate legacy boolean checks if present
+      const rawChecks = localStorage.getItem(WORKOUT_STORAGE_KEY);
+      if (rawChecks) {
+        const old = JSON.parse(rawChecks);
+        const migrated = {};
+        Object.keys(old).forEach(function(k) {
+          if (old[k]) migrated[k] = { type: '유산소 + 사우나', start: '20:45', end: '22:30', mins: 105, memo: '' };
+        });
+        return migrated;
+      }
+      return {};
     } catch (e) {
       return {};
     }
   }
 
-function saveWorkoutChecks(map) {
+function saveWorkoutLogs(map) {
     try {
-      localStorage.setItem(WORKOUT_STORAGE_KEY, JSON.stringify(map));
+      localStorage.setItem(WORKOUT_LOGS_KEY, JSON.stringify(map));
     } catch (e) {}
   }
 
-function toggleWorkoutDay(ds) {
-    const map = getWorkoutChecks();
-    if (map[ds]) delete map[ds];
-    else map[ds] = true;
-    saveWorkoutChecks(map);
+function calcDiffMins(st, en) {
+    if (!st || !en) return 0;
+    const p1 = st.split(':').map(Number);
+    const p2 = en.split(':').map(Number);
+    if (p1.length < 2 || p2.length < 2) return 0;
+    let diff = (p2[0] * 60 + p2[1]) - (p1[0] * 60 + p1[1]);
+    if (diff < 0) diff += 24 * 60;
+    return diff;
+  }
+
+function updateWorkoutDurationPreview() {
+    const st = document.getElementById('woStart') ? document.getElementById('woStart').value : '';
+    const en = document.getElementById('woEnd') ? document.getElementById('woEnd').value : '';
+    const mins = calcDiffMins(st, en);
+    const el = document.getElementById('woMinsPreview');
+    if (el) el.textContent = mins > 0 ? '총 ' + mins + '분' : '시간 확인';
+  }
+
+function pickWorkoutPreset(type, st, en) {
+    const tEl = document.getElementById('woType');
+    const sEl = document.getElementById('woStart');
+    const eEl = document.getElementById('woEnd');
+    if (tEl) tEl.value = type;
+    if (sEl && st) sEl.value = st;
+    if (eEl && en) eEl.value = en;
+    updateWorkoutDurationPreview();
+  }
+
+function openWorkoutModal(ds) {
+    activeWorkoutDate = ds;
+    const logs = getWorkoutLogs();
+    const cur = logs[ds] || { type: '유산소 + 사우나', start: '20:45', end: '22:30', mins: 105, memo: '' };
+    const dt = new Date(ds + 'T00:00:00+09:00');
+    const dayNames = ['일','월','화','수','목','금','토'];
+    const label = ds.slice(5).replace('-', '/') + ' (' + dayNames[dt.getDay()] + ')';
+    const hasLog = !!logs[ds];
+
+    document.getElementById('modalTitle').textContent = '🏋️ ' + label + ' 운동 기록';
+    document.getElementById('modalBody').innerHTML =
+      '<div style="display:flex; flex-direction:column; gap:10px; padding-top:4px;">' +
+        '<div style="display:flex; flex-wrap:wrap; gap:6px;">' +
+          '<button type="button" onclick="pickWorkoutPreset('유산소', '20:45', '21:15')" style="border:1px solid #dfd3c0; background:#faf5ec; border-radius:999px; padding:5px 10px; font-size:12px; cursor:pointer;">🏃 유산소 30분</button>' +
+          '<button type="button" onclick="pickWorkoutPreset('유산소 + 사우나', '20:45', '22:30')" style="border:1px solid #dfd3c0; background:#faf5ec; border-radius:999px; padding:5px 10px; font-size:12px; cursor:pointer;">🧖‍♀️ 유산소+사우나</button>' +
+          '<button type="button" onclick="pickWorkoutPreset('근력 + 유산소', '20:45', '21:45')" style="border:1px solid #dfd3c0; background:#faf5ec; border-radius:999px; padding:5px 10px; font-size:12px; cursor:pointer;">💪 근력+유산소</button>' +
+          '<button type="button" onclick="pickWorkoutPreset('사우나만', '21:15', '22:30')" style="border:1px solid #dfd3c0; background:#faf5ec; border-radius:999px; padding:5px 10px; font-size:12px; cursor:pointer;">♨️ 사우나만</button>' +
+        '</div>' +
+        '<div>' +
+          '<div style="font-size:12px; font-weight:700; margin-bottom:4px;">운동 종류</div>' +
+          '<input id="woType" type="text" value="' + (cur.type || '').replace(/"/g, '&quot;') + '" placeholder="예: 유산소, 근력, 사우나" style="width:100%; box-sizing:border-box; padding:9px 10px; border:1px solid #dfd3c0; border-radius:10px; font-size:13px; background:#fffdf9;" />' +
+        '</div>' +
+        '<div style="display:grid; grid-template-columns:1fr 1fr auto; gap:8px; align-items:end;">' +
+          '<div>' +
+            '<div style="font-size:12px; font-weight:700; margin-bottom:4px;">시작</div>' +
+            '<input id="woStart" type="time" value="' + (cur.start || '20:45') + '" onchange="updateWorkoutDurationPreview()" style="width:100%; box-sizing:border-box; padding:8px; border:1px solid #dfd3c0; border-radius:10px; font-size:13px; background:#fffdf9;" />' +
+          '</div>' +
+          '<div>' +
+            '<div style="font-size:12px; font-weight:700; margin-bottom:4px;">종료</div>' +
+            '<input id="woEnd" type="time" value="' + (cur.end || '22:30') + '" onchange="updateWorkoutDurationPreview()" style="width:100%; box-sizing:border-box; padding:8px; border:1px solid #dfd3c0; border-radius:10px; font-size:13px; background:#fffdf9;" />' +
+          '</div>' +
+          '<div id="woMinsPreview" style="padding:9px 10px; background:#efe6d8; border-radius:10px; font-size:12px; font-weight:700; color:#4b4036; white-space:nowrap;">총 ' + calcDiffMins(cur.start || '20:45', cur.end || '22:30') + '분</div>' +
+        '</div>' +
+        '<div>' +
+          '<div style="font-size:12px; font-weight:700; margin-bottom:4px;">메모 (얼마나 했는지, 거리·강도 등)</div>' +
+          '<input id="woMemo" type="text" value="' + (cur.memo || '').replace(/"/g, '&quot;') + '" placeholder="예: 런닝머신 3km, 사우나 45분" style="width:100%; box-sizing:border-box; padding:9px 10px; border:1px solid #dfd3c0; border-radius:10px; font-size:13px; background:#fffdf9;" />' +
+        '</div>' +
+        '<div style="display:flex; gap:8px; margin-top:4px;">' +
+          (hasLog ? '<button type="button" onclick="deleteWorkoutEntry()" style="flex:1; padding:10px; border:1px solid #e0b4ae; background:#fdf1ef; color:#b44c42; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer;">출석 취소</button>' : '') +
+          '<button type="button" onclick="saveWorkoutEntry()" style="flex:2; padding:10px; border:none; background:#7d9b76; color:#ffffff; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer;">저장하고 출석 체크 ✓</button>' +
+        '</div>' +
+      '</div>';
+    document.getElementById('modalBg').classList.add('open');
+  }
+
+function saveWorkoutEntry() {
+    if (!activeWorkoutDate) return;
+    const type = (document.getElementById('woType').value || '운동').trim();
+    const start = document.getElementById('woStart').value || '';
+    const end = document.getElementById('woEnd').value || '';
+    const memo = (document.getElementById('woMemo').value || '').trim();
+    const mins = calcDiffMins(start, end);
+    const logs = getWorkoutLogs();
+    logs[activeWorkoutDate] = { type: type, start: start, end: end, mins: mins, memo: memo };
+    saveWorkoutLogs(logs);
+    document.getElementById('modalBg').classList.remove('open');
+    renderWorkoutCard();
+  }
+
+function deleteWorkoutEntry() {
+    if (!activeWorkoutDate) return;
+    const logs = getWorkoutLogs();
+    delete logs[activeWorkoutDate];
+    saveWorkoutLogs(logs);
+    document.getElementById('modalBg').classList.remove('open');
     renderWorkoutCard();
   }
 
@@ -2955,35 +3056,39 @@ function renderWorkoutCard() {
       goal: 8,
       closed: '2026-12-29'
     };
-    const checks = getWorkoutChecks();
+    const logs = getWorkoutLogs();
     const kw = /오투|헬스|운동|사우나|스파|PT|필라테스|요가|러닝|수영|짐/i;
     const calHits = (typeof gcalEvents !== 'undefined' ? gcalEvents : []).filter(function(e) {
       return e.date >= pass.start && e.date <= pass.end && kw.test(e.title || '') && !/결제/.test(e.title || '');
-    }).map(function(e) { return e.date; });
+    });
+    calHits.forEach(function(e) {
+      if (!logs[e.date]) {
+        logs[e.date] = { type: e.title, start: '', end: '', mins: 0, memo: '캘린더 연동' };
+      }
+    });
 
-    const allCheckedSet = new Set(Object.keys(checks).filter(function(k) { return checks[k]; }).concat(calHits));
-    const sortedDates = Array.from(allCheckedSet).sort();
+    const sortedDates = Object.keys(logs).filter(function(d) { return d >= pass.start && d <= pass.end; }).sort();
     const count = sortedDates.length;
+    const totalMins = sortedDates.reduce(function(acc, d) { return acc + (logs[d].mins || 0); }, 0);
     const pct = Math.min(100, Math.round((count / pass.goal) * 100));
     const avgCost = count > 0 ? Math.round(pass.fee / count).toLocaleString() + '원/회' : '출석 시작 전';
     const remain = Math.max(0, 7 - count);
     const statusText = count >= pass.goal
-      ? '🎉 본전 돌파! (' + count + '회 출석 · ' + avgCost + ')'
+      ? '🎉 본전 돌파! (' + count + '회 · 총 ' + totalMins + '분)'
       : count === 7
         ? '👏 딱 본전 달성! 1번만 더 가면 이득이에요'
         : '본전(7회)까지 ' + remain + '회 · 목표(8회)까지 ' + (pass.goal - count) + '회 남음';
 
     const dayNames = ['일','월','화','수','목','금','토'];
     const gridCells = [];
-    // 2026-12-01 is Tuesday (getDay() = 2) -> add 2 empty slots (Sun, Mon)
     for (let b = 0; b < 2; b++) {
       gridCells.push('<div></div>');
     }
     for (let day = 1; day <= 31; day++) {
       const dd = String(day).padStart(2, '0');
       const ds = '2026-12-' + dd;
-      const dw = new Date(ds + 'T00:00:00+09:00').getDay();
-      const isChecked = allCheckedSet.has(ds);
+      const entry = logs[ds];
+      const isChecked = !!entry;
       const isClosed = (ds === pass.closed);
       const isPlanned = (ds === '2026-12-01' || ds === '2026-12-03');
       let bg = '#faf5ec';
@@ -3001,22 +3106,35 @@ function renderWorkoutCard() {
         border = '1px solid #6b8864';
         color = '#ffffff';
       }
-      const subLabel = isChecked ? '✓' : (isClosed ? '휴' : (isPlanned ? '예정' : ''));
+      const subLabel = isChecked
+        ? (entry.mins > 0 ? entry.mins + '분' : '✓')
+        : (isClosed ? '휴' : (isPlanned ? '예정' : ''));
       gridCells.push(
-        '<button type="button" onclick="toggleWorkoutDay('' + ds + '')" ' +
-        'style="border:' + border + '; background:' + bg + '; color:' + color + '; border-radius:10px; padding:6px 2px; font-size:12px; font-weight:700; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:40px; line-height:1.1;">' +
+        '<button type="button" onclick="openWorkoutModal('' + ds + '')" ' +
+        'style="border:' + border + '; background:' + bg + '; color:' + color + '; border-radius:10px; padding:6px 2px; font-size:12px; font-weight:700; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:42px; line-height:1.1;">' +
           '<span>' + day + '</span>' +
           '<span style="font-size:10px; font-weight:600; opacity:' + (isChecked ? '1' : '0.75') + '; margin-top:2px;">' + subLabel + '</span>' +
         '</button>'
       );
     }
 
-    const hitText = sortedDates.length
-      ? '출석일: ' + sortedDates.map(function(d) {
+    const logListHtml = sortedDates.length
+      ? sortedDates.slice().reverse().map(function(d) {
+          const it = logs[d];
           const dt = new Date(d + 'T00:00:00+09:00');
-          return d.slice(5).replace('-', '/') + '(' + dayNames[dt.getDay()] + ')';
-        }).join(', ')
-      : '아직 체크한 날이 없어요. 다녀오신 날을 눌러 체크해 주세요!';
+          const dLabel = d.slice(5).replace('-', '/') + ' (' + dayNames[dt.getDay()] + ')';
+          const timeStr = (it.start && it.end) ? it.start + '~' + it.end : '';
+          const minsStr = it.mins > 0 ? it.mins + '분' : '';
+          const meta = [timeStr, minsStr].filter(Boolean).join(' · ');
+          return '<div onclick="openWorkoutModal('' + d + '')" style="cursor:pointer; padding:8px 10px; background:#faf5ec; border:1px solid #eadfcd; border-radius:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+            '<div>' +
+              '<div style="font-size:12.5px; font-weight:700; color:var(--text);">' + dLabel + ' · ' + (it.type || '운동') + '</div>' +
+              '<div style="font-size:11.5px; color:var(--muted);">' + [meta, it.memo].filter(Boolean).join(' · ') + '</div>' +
+            '</div>' +
+            '<span style="font-size:11px; color:var(--muted);">수정</span>' +
+          '</div>';
+        }).join('')
+      : '<div style="font-size:11.5px; color:var(--muted);">날짜를 누르면 운동 종류·시간·메모를 적을 수 있어요!</div>';
 
     box.innerHTML =
       '<div class="item-row" style="flex-direction:column; align-items:stretch; gap:10px;">' +
@@ -3031,14 +3149,15 @@ function renderWorkoutCard() {
           '<span>' + statusText + '</span>' +
           '<span style="color:var(--muted);">' + avgCost + '</span>' +
         '</div>' +
-        '<div style="font-size:11.5px; color:var(--muted);">루틴: 이번 주 화·목 20:45 유산소 → 21:15~22:30 사우나 (점선 표시) · 12/29(화) 휴무</div>' +
+        '<div style="font-size:11.5px; color:var(--muted);">루틴: 이번 주 화·목 20:45 유산소 → 21:15~22:30 사우나 (점선) · 12/29(화) 휴무</div>' +
         '<div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:5px; text-align:center; font-size:11px; color:var(--muted); margin-top:2px;">' +
           '<div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>' +
         '</div>' +
         '<div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:5px;">' +
           gridCells.join('') +
         '</div>' +
-        '<div style="font-size:11.5px; color:var(--muted);">' + hitText + '</div>' +
+        '<div style="margin-top:4px; font-size:12px; font-weight:700; color:var(--text);">📋 12월 운동 일지' + (totalMins > 0 ? ' (누적 ' + totalMins + '분)' : '') + '</div>' +
+        '<div style="display:flex; flex-direction:column; gap:6px;">' + logListHtml + '</div>' +
       '</div>';
   }
 
