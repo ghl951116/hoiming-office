@@ -390,13 +390,13 @@
     </div>
     <div class="map-hint">라벨을 탭하면 스케줄팀 · 메일링팀 · 비서팀 상세 현황이 열립니다</div>
 
-    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/3 (목)</div>
+    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/4 (금)</div>
     <div class="card-box" id="todayBriefBox" style="margin-bottom:14px;">
-      <div class="item-row"><div><strong>🏡 신랑이 어젯밤 '부동산' 시트를 수정했어요</strong><div class="item-sub">12/2 23:50 수정 · 아직 안 열어보신 상태예요</div></div><span class="pill-tag">확인</span></div>
-      <div class="item-row"><div><strong>🏋️‍♀️ 오늘(12/3)은 초과근무 없음 · 내일 7:30 재즈 공연</strong><div class="item-sub">목요일 중흥오투스파 계획하신 날 · 내일 저녁 재즈 공연이 있어요</div></div><span class="pill-tag">오늘</span></div>
-      <div class="item-row"><div><strong>📝 기한 지난 할 일 · 한국어 공부 &amp; 12/2 초과근무</strong><div class="item-sub">11/30 한국어 공부 시작하기 ~, 12/2 6~10 초과 (4)가 미완료 상태예요</div></div><span class="pill-tag">체크</span></div>
-      <div class="item-row"><div><strong>🧘 Calm 리마인더 · HarperCollins 추가 회신</strong><div class="item-sub">Calm(티켓 #1605162) &amp; HarperCollins(데이터 판매만 차단) 답장 여부 확인</div></div><span class="pill-tag">결정필요</span></div>
-      <div class="item-row"><div><strong>🌦️ 나주 빛가람동 날씨 · 오전 이슬비 후 맑음</strong><div class="item-sub">현재 13°C 이슬비 → 낮 최고 16°C (최저 5°C) · 미세먼지 측정소 통신장애</div></div><span class="pill-tag">16°/5°</span></div>
+      <div class="item-row"><div><strong>🎷 오늘 저녁 7:30 재즈 공연</strong><div class="item-sub">My Tasks 오늘 일정 · 내일(12/5)은 1~4 초과(3)가 있어요</div></div><span class="pill-tag">오늘</span></div>
+      <div class="item-row"><div><strong>🏡 신랑이 '부동산' 시트를 이틀 연속 수정했어요</strong><div class="item-sub">12/2 23:50에 이어 어제(12/3) 14:59 수정 · 아직 미열람 상태예요</div></div><span class="pill-tag">확인</span></div>
+      <div class="item-row"><div><strong>✅ SK엠앤서비스 · Speedbox 개인정보 삭제 완료</strong><div class="item-sub">어제 저녁 두 곳 모두 삭제 완료 회신이 왔어요</div></div><span class="pill-tag">완료</span></div>
+      <div class="item-row"><div><strong>🧘 Calm · HarperCollins 답장 결정 필요</strong><div class="item-sub">Calm(#1605162) 네이버 조회 여부 &amp; HarperCollins 수신거부 재요청 여부</div></div><span class="pill-tag">결정필요</span></div>
+      <div class="item-row"><div><strong>☀️ 나주 빛가람동 날씨 · 맑고 공기 좋음</strong><div class="item-sub">현재 3°C → 낮 최고 14°C · 저녁 9°C 맑음 · 미세먼지/초미세먼지 좋음 (토~일 비 예보)</div></div><span class="pill-tag">14°/3°</span></div>
     </div>
 
     <div class="sub-heading">지금 본부에서는</div>
@@ -1872,13 +1872,6 @@ const gcalEvents = [
     "kind": "main"
   },
   {
-    "date": "2026-12-02",
-    "title": "6~10 초과 (4)",
-    "sub": "Google My Tasks",
-    "tag": "예정",
-    "kind": "main"
-  },
-  {
     "date": "2026-12-04",
     "title": "7:30 재즈 공연",
     "sub": "Google My Tasks",
@@ -2348,7 +2341,7 @@ function renderCalendar() {
     const dayEvts = monthEvts.filter(e => e.date === ds);
     const hasMain = dayEvts.some(e => e.kind === 'main');
     const hasHol = dayEvts.some(e => e.kind === 'holiday');
-    const isToday = (ds === '2026-12-03');
+    const isToday = (ds === '2026-12-04');
     let bg = 'transparent', col = 'var(--ink)', bdr = 'none';
     if (hasMain && hasHol) { bg = '#fff1f2'; col = 'var(--red)'; bdr = '1.5px solid var(--accent)'; }
     else if (hasHol) { bg = '#fff1f2'; col = 'var(--red)'; }
