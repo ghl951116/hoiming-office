@@ -390,13 +390,12 @@
     </div>
     <div class="map-hint">라벨을 탭하면 스케줄팀 · 메일링팀 · 비서팀 상세 현황이 열립니다</div>
 
-    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/4 (금)</div>
+    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/5 (토)</div>
     <div class="card-box" id="todayBriefBox" style="margin-bottom:14px;">
-      <div class="item-row"><div><strong>🎷 오늘 저녁 7:30 재즈 공연</strong><div class="item-sub">My Tasks 오늘 일정 · 내일(12/5)은 1~4 초과(3)가 있어요</div></div><span class="pill-tag">오늘</span></div>
-      <div class="item-row"><div><strong>🏡 신랑이 '부동산' 시트를 이틀 연속 수정했어요</strong><div class="item-sub">12/2 23:50에 이어 어제(12/3) 14:59 수정 · 아직 미열람 상태예요</div></div><span class="pill-tag">확인</span></div>
-      <div class="item-row"><div><strong>✅ SK엠앤서비스 · Speedbox 개인정보 삭제 완료</strong><div class="item-sub">어제 저녁 두 곳 모두 삭제 완료 회신이 왔어요</div></div><span class="pill-tag">완료</span></div>
-      <div class="item-row"><div><strong>🧘 Calm · HarperCollins 답장 결정 필요</strong><div class="item-sub">Calm(#1605162) 네이버 조회 여부 &amp; HarperCollins 수신거부 재요청 여부</div></div><span class="pill-tag">결정필요</span></div>
-      <div class="item-row"><div><strong>☀️ 나주 빛가람동 날씨 · 맑고 공기 좋음</strong><div class="item-sub">현재 3°C → 낮 최고 14°C · 저녁 9°C 맑음 · 미세먼지/초미세먼지 좋음 (토~일 비 예보)</div></div><span class="pill-tag">14°/3°</span></div>
+      <div class="item-row"><div><strong>💼 오늘 1~4 초과(3) · 내일 일직</strong><div class="item-sub">토요일 오후 1~4시 초과근무가 있어요 · 어제 7:30 재즈 공연은 미완료 상태예요</div></div><span class="pill-tag">오늘</span></div>
+      <div class="item-row"><div><strong>🧘 Calm(#1605162) 만족도 설문 도착 · 종결 전 확인 필요</strong><div class="item-sub">네이버 메일 조회 여부 답장 안 하면 티켓이 닫힐 수 있어요</div></div><span class="pill-tag">결정필요</span></div>
+      <div class="item-row"><div><strong>🏡 신랑이 고친 '부동산' 시트 아직 미열람</strong><div class="item-sub">12/3 14:59 최종 수정 · 11/29 이후 아직 안 열어보신 상태예요</div></div><span class="pill-tag">확인</span></div>
+      <div class="item-row"><div><strong>🌧️ 나주 빛가람동 날씨 · 오전 9~10시경부터 종일 비</strong><div class="item-sub">현재 8°C 흐림 → 낮 최고 19°C (비 80~86%) · 내일 일요일도 비 · 미세먼지 보통</div></div><span class="pill-tag">19°/6°</span></div>
     </div>
 
     <div class="sub-heading">지금 본부에서는</div>
@@ -2341,7 +2340,7 @@ function renderCalendar() {
     const dayEvts = monthEvts.filter(e => e.date === ds);
     const hasMain = dayEvts.some(e => e.kind === 'main');
     const hasHol = dayEvts.some(e => e.kind === 'holiday');
-    const isToday = (ds === '2026-12-04');
+    const isToday = (ds === '2026-12-05');
     let bg = 'transparent', col = 'var(--ink)', bdr = 'none';
     if (hasMain && hasHol) { bg = '#fff1f2'; col = 'var(--red)'; bdr = '1.5px solid var(--accent)'; }
     else if (hasHol) { bg = '#fff1f2'; col = 'var(--red)'; }
