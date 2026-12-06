@@ -390,12 +390,12 @@
     </div>
     <div class="map-hint">라벨을 탭하면 스케줄팀 · 메일링팀 · 비서팀 상세 현황이 열립니다</div>
 
-    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/6 (일)</div>
+    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/7 (월)</div>
     <div class="card-box" id="todayBriefBox" style="margin-bottom:14px;">
-      <div class="item-row"><div><strong>📋 오늘 일직</strong><div class="item-sub">일요일 일직 일정이 있어요 · 이번 주 초과근무 4건은 어제 정리된 상태예요</div></div><span class="pill-tag">오늘</span></div>
-      <div class="item-row"><div><strong>🦉 듀오링고 최종 삭제 완료 · 시험 취소 반영</strong><div class="item-sub">오늘 새벽 듀오링고 데이터 삭제 완료 메일이 왔고, 12/20 한국어능력시험도 취소·환급됐어요</div></div><span class="pill-tag">완료</span></div>
-      <div class="item-row"><div><strong>🧘 Calm(#1605162) 만족도 설문 사흘째 대기</strong><div class="item-sub">네이버 메일 조회 여부 답장 안 하면 티켓이 닫힐 수 있어요</div></div><span class="pill-tag">결정필요</span></div>
-      <div class="item-row"><div><strong>🌧️ 나주 빛가람동 날씨 · 오전 10시경부터 밤까지 비</strong><div class="item-sub">현재 15°C · 낮 최고 18°C (비 60~72%) · 내일 월요일도 비 · 미세먼지 보통</div></div><span class="pill-tag">18°/15°</span></div>
+      <div class="item-row"><div><strong>👟 나이키 개인정보 삭제 완료</strong><div class="item-sub">어제 12:06 삭제 완료 메일 도착 · 오늘 등록된 일정은 없어요</div></div><span class="pill-tag">완료</span></div>
+      <div class="item-row"><div><strong>🏡 신랑 '부동산' 시트 수정</strong><div class="item-sub">어제 16:10 김상민 님 수정 · 11/29 이후 아직 미열람 상태예요</div></div><span class="pill-tag">확인</span></div>
+      <div class="item-row"><div><strong>📋 기한 지난 할 일 2건 · 15:00 업비트 종료</strong><div class="item-sub">11/30 한국어 공부 · 12/06 일직 완료 여부 / 오늘 15:00 DNT·HBD 거래지원 종료</div></div><span class="pill-tag">체크</span></div>
+      <div class="item-row"><div><strong>🌧️ 나주 빛가람동 날씨 · 낮부터 비</strong><div class="item-sub">현재 14°C · 낮 최고 17°C (강수 99%) · 미세먼지 좋음</div></div><span class="pill-tag">17°/14°</span></div>
     </div>
 
     <div class="sub-heading">지금 본부에서는</div>
@@ -2305,7 +2305,7 @@ function renderCalendar() {
     const dayEvts = monthEvts.filter(e => e.date === ds);
     const hasMain = dayEvts.some(e => e.kind === 'main');
     const hasHol = dayEvts.some(e => e.kind === 'holiday');
-    const isToday = (ds === '2026-12-06');
+    const isToday = (ds === '2026-12-07');
     let bg = 'transparent', col = 'var(--ink)', bdr = 'none';
     if (hasMain && hasHol) { bg = '#fff1f2'; col = 'var(--red)'; bdr = '1.5px solid var(--accent)'; }
     else if (hasHol) { bg = '#fff1f2'; col = 'var(--red)'; }
