@@ -390,12 +390,12 @@
     </div>
     <div class="map-hint">라벨을 탭하면 스케줄팀 · 메일링팀 · 비서팀 상세 현황이 열립니다</div>
 
-    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/7 (월)</div>
+    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/8 (화)</div>
     <div class="card-box" id="todayBriefBox" style="margin-bottom:14px;">
-      <div class="item-row"><div><strong>👟 나이키 개인정보 삭제 완료</strong><div class="item-sub">어제 12:06 삭제 완료 메일 도착 · 오늘 등록된 일정은 없어요</div></div><span class="pill-tag">완료</span></div>
-      <div class="item-row"><div><strong>🏡 신랑 '부동산' 시트 수정</strong><div class="item-sub">어제 16:10 김상민 님 수정 · 11/29 이후 아직 미열람 상태예요</div></div><span class="pill-tag">확인</span></div>
-      <div class="item-row"><div><strong>📋 기한 지난 할 일 2건 · 15:00 업비트 종료</strong><div class="item-sub">11/30 한국어 공부 · 12/06 일직 완료 여부 / 오늘 15:00 DNT·HBD 거래지원 종료</div></div><span class="pill-tag">체크</span></div>
-      <div class="item-row"><div><strong>🌧️ 나주 빛가람동 날씨 · 낮부터 비</strong><div class="item-sub">현재 14°C · 낮 최고 17°C (강수 99%) · 미세먼지 좋음</div></div><span class="pill-tag">17°/14°</span></div>
+      <div class="item-row"><div><strong>📮 12/11 우체국 다녀오기 추가</strong><div class="item-sub">어제 밤 My Tasks에 새로 등록됐어요 · 오늘 일정과 기한 지난 할 일은 없어요</div></div><span class="pill-tag">신규</span></div>
+      <div class="item-row"><div><strong>📄 YBM 북스 개인정보 이전 안내</strong><div class="item-sub">12/31 (주)와이비엠홀딩스 이전 예정 · 원치 않으면 12/24 18:00까지 거부 의사 필요</div></div><span class="pill-tag">마감 12/24</span></div>
+      <div class="item-row"><div><strong>🏡 신랑 '부동산' 시트 미열람</strong><div class="item-sub">12/6 16:10 최종 수정 · 11/29 이후 아직 열어보지 않으셨어요</div></div><span class="pill-tag">확인</span></div>
+      <div class="item-row"><div><strong>🌦️ 나주 빛가람동 날씨 · 아침 이슬비 후 흐림</strong><div class="item-sub">현재 11°C · 낮 최고 14°C / 최저 9°C · 미세먼지 좋음</div></div><span class="pill-tag">14°/9°</span></div>
     </div>
 
     <div class="sub-heading">지금 본부에서는</div>
@@ -412,7 +412,7 @@
           <div class="room-card-title">📅 스케줄팀 <span class="badge">1</span></div>
           <div class="enter-link">입장 →</div>
         </div>
-        <div class="room-card-msg">12/06 일직 · 12/16 듄 개봉일 · 12/18 엄마빠 호두까기 · 12/25 악뮤 콘서트 관리 중이에요.</div>
+        <div class="room-card-msg">12/11 우체국 다녀오기 · 12/16 듄 개봉일 · 12/18 엄마빠 호두까기 · 12/25 악뮤 콘서트 관리 중이에요.</div>
       </div>
       <div class="room-card" onclick="openRoom('mailing')">
         <div class="room-card-top">
@@ -435,7 +435,7 @@
     <div class="section-title">💬 부서별 회의실</div>
     <div class="section-sub">스케줄팀 · 메일링팀이 올린 최신 보고예요.</div>
     <div class="card-box">
-      <div class="item-row"><div><strong>📅 스케줄팀</strong><div class="item-sub">12/06 일직 · 12/16 듄 개봉일 · 12/18 엄마빠 호두까기 · 12/25 악뮤 콘서트 관리 중.</div></div><span class="pill-tag">가동중</span></div>
+      <div class="item-row"><div><strong>📅 스케줄팀</strong><div class="item-sub">12/11 우체국 다녀오기 · 12/16 듄 개봉일 · 12/18 엄마빠 호두까기 · 12/25 악뮤 콘서트 관리 중.</div></div><span class="pill-tag">가동중</span></div>
       <div class="item-row"><div><strong>✉️ 메일링팀</strong><div class="item-sub">Gmail·네이버 12,500+통 정리 및 주요 사이트 탈퇴 완료. 최근 3개월 결제 내역 정리 끝. 리쿠르트ID·일본 구인 2곳 회신 대기.</div></div><span class="pill-tag">가동중</span></div>
     </div>
   </div>
@@ -1881,6 +1881,13 @@ const gcalEvents = [
     "date": "2026-12-06",
     "title": "일직",
     "sub": "Google My Tasks",
+    "tag": "완료",
+    "kind": "main"
+  },
+  {
+    "date": "2026-12-11",
+    "title": "우체국 다녀오기",
+    "sub": "Google My Tasks",
     "tag": "예정",
     "kind": "main"
   },
@@ -2305,7 +2312,7 @@ function renderCalendar() {
     const dayEvts = monthEvts.filter(e => e.date === ds);
     const hasMain = dayEvts.some(e => e.kind === 'main');
     const hasHol = dayEvts.some(e => e.kind === 'holiday');
-    const isToday = (ds === '2026-12-07');
+    const isToday = (ds === '2026-12-08');
     let bg = 'transparent', col = 'var(--ink)', bdr = 'none';
     if (hasMain && hasHol) { bg = '#fff1f2'; col = 'var(--red)'; bdr = '1.5px solid var(--accent)'; }
     else if (hasHol) { bg = '#fff1f2'; col = 'var(--red)'; }
