@@ -390,12 +390,12 @@
     </div>
     <div class="map-hint">라벨을 탭하면 스케줄팀 · 메일링팀 · 비서팀 상세 현황이 열립니다</div>
 
-    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/8 (화)</div>
+    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/9 (수)</div>
     <div class="card-box" id="todayBriefBox" style="margin-bottom:14px;">
-      <div class="item-row"><div><strong>📮 12/11 우체국 다녀오기 추가</strong><div class="item-sub">어제 밤 My Tasks에 새로 등록됐어요 · 오늘 일정과 기한 지난 할 일은 없어요</div></div><span class="pill-tag">신규</span></div>
-      <div class="item-row"><div><strong>📄 YBM 북스 개인정보 이전 안내</strong><div class="item-sub">12/31 (주)와이비엠홀딩스 이전 예정 · 원치 않으면 12/24 18:00까지 거부 의사 필요</div></div><span class="pill-tag">마감 12/24</span></div>
-      <div class="item-row"><div><strong>🏡 신랑 '부동산' 시트 미열람</strong><div class="item-sub">12/6 16:10 최종 수정 · 11/29 이후 아직 열어보지 않으셨어요</div></div><span class="pill-tag">확인</span></div>
-      <div class="item-row"><div><strong>🌦️ 나주 빛가람동 날씨 · 아침 이슬비 후 흐림</strong><div class="item-sub">현재 11°C · 낮 최고 14°C / 최저 9°C · 미세먼지 좋음</div></div><span class="pill-tag">14°/9°</span></div>
+      <div class="item-row"><div><strong>🎭 Broadway Direct 개인정보 삭제 완료</strong><div class="item-sub">오늘 06:37 회신 · 모든 정보 삭제 및 메일 수신 중단 확인됐어요</div></div><span class="pill-tag">완료</span></div>
+      <div class="item-row"><div><strong>💳 네이버페이 · Apple Services 19,500원 결제</strong><div class="item-sub">오늘 03:35 결제(포인트 1,639원+머니 17,861원) · 알고 계신 구독 결제인지 확인해 보세요</div></div><span class="pill-tag">결제 알림</span></div>
+      <div class="item-row"><div><strong>📅 오늘 일정·기한 지난 할 일 없음</strong><div class="item-sub">다음 할 일은 금요일(12/11) 우체국 다녀오기예요 · 에픽게임즈 삭제는 12/14 마감</div></div><span class="pill-tag">여유</span></div>
+      <div class="item-row"><div><strong>🌧️ 나주 빛가람동 날씨 · 온종일 이슬비</strong><div class="item-sub">현재 8°C · 낮 최고 11°C / 최저 8°C · 오후까지 비 확률 65~75% · 미세먼지 좋음</div></div><span class="pill-tag">11°/8°</span></div>
     </div>
 
     <div class="sub-heading">지금 본부에서는</div>
@@ -2312,7 +2312,7 @@ function renderCalendar() {
     const dayEvts = monthEvts.filter(e => e.date === ds);
     const hasMain = dayEvts.some(e => e.kind === 'main');
     const hasHol = dayEvts.some(e => e.kind === 'holiday');
-    const isToday = (ds === '2026-12-08');
+    const isToday = (ds === '2026-12-09');
     let bg = 'transparent', col = 'var(--ink)', bdr = 'none';
     if (hasMain && hasHol) { bg = '#fff1f2'; col = 'var(--red)'; bdr = '1.5px solid var(--accent)'; }
     else if (hasHol) { bg = '#fff1f2'; col = 'var(--red)'; }
