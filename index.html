@@ -390,12 +390,12 @@
     </div>
     <div class="map-hint">라벨을 탭하면 스케줄팀 · 메일링팀 · 비서팀 상세 현황이 열립니다</div>
 
-    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/10 (목)</div>
+    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/11 (금)</div>
     <div class="card-box" id="todayBriefBox" style="margin-bottom:14px;">
-      <div class="item-row"><div><strong>📅 오늘 일정·기한 지난 할 일 없음</strong><div class="item-sub">내일(12/11) '우체국 다녀오기' 예정이에요 · 에픽게임즈 삭제는 12/14 마감</div></div><span class="pill-tag">여유</span></div>
-      <div class="item-row"><div><strong>✈️ 아시아나 제휴 마일리지 12/16 마감</strong><div class="item-sub">스타얼라이언스·제휴사 사후 적립 및 마일리지 항공권 발권 마감(12/16 18:00)</div></div><span class="pill-tag">마감 12/16</span></div>
-      <div class="item-row"><div><strong>🏦 광주은행 퇴직연금 교육자료 수신</strong><div class="item-sub">수신자명이 '서구시설관리공단'이라 오배송일 수도 있어요 · 첨부 PDF 잠김</div></div><span class="pill-tag">확인</span></div>
-      <div class="item-row"><div><strong>🌧️ 나주 빛가람동 날씨 · 오전 비 후 흐림</strong><div class="item-sub">현재 7°C · 낮 최고 10°C / 최저 6°C · 오후 2시경 비 그침 · 미세먼지 좋음</div></div><span class="pill-tag">10°/6°</span></div>
+      <div class="item-row"><div><strong>📅 오늘 할 일 · 우체국, 다이소 샴푸</strong><div class="item-sub">기한 지난 할 일 없음 · 주말 12/12 의재미술관, 12/13 초과·저녁 봉선동</div></div><span class="pill-tag">오늘</span></div>
+      <div class="item-row"><div><strong>📦 YUERE 후디 오늘 도착 예정</strong><div class="item-sub">01:58 광주우편집중국 도착 · 배송 출발·완료 시 바로 알려드릴게요</div></div><span class="pill-tag">배송중</span></div>
+      <div class="item-row"><div><strong>🪙 업비트 만트라(MANTRA) 12/14 15:00 종료</strong><div class="item-sub">거래지원 종료 시 미체결 주문 일괄취소 · 출금은 2027-01-13까지</div></div><span class="pill-tag">D-3</span></div>
+      <div class="item-row"><div><strong>☁️ 나주 빛가람동 날씨 · 종일 구름 많음</strong><div class="item-sub">현재 5°C · 낮 최고 10°C / 최저 4°C · 미세먼지·초미세먼지 좋음</div></div><span class="pill-tag">10°/4°</span></div>
     </div>
 
     <div class="sub-heading">지금 본부에서는</div>
@@ -1886,7 +1886,28 @@ const gcalEvents = [
   },
   {
     "date": "2026-12-11",
-    "title": "우체국 다녀오기",
+    "title": "우체국, 다이소 샴푸",
+    "sub": "Google My Tasks",
+    "tag": "예정",
+    "kind": "main"
+  },
+  {
+    "date": "2026-12-12",
+    "title": "의재미술관",
+    "sub": "Google My Tasks",
+    "tag": "예정",
+    "kind": "main"
+  },
+  {
+    "date": "2026-12-13",
+    "title": "초과",
+    "sub": "Google My Tasks",
+    "tag": "예정",
+    "kind": "main"
+  },
+  {
+    "date": "2026-12-13",
+    "title": "저녁 봉선동",
     "sub": "Google My Tasks",
     "tag": "예정",
     "kind": "main"
@@ -2312,7 +2333,7 @@ function renderCalendar() {
     const dayEvts = monthEvts.filter(e => e.date === ds);
     const hasMain = dayEvts.some(e => e.kind === 'main');
     const hasHol = dayEvts.some(e => e.kind === 'holiday');
-    const isToday = (ds === '2026-12-10');
+    const isToday = (ds === '2026-12-11');
     let bg = 'transparent', col = 'var(--ink)', bdr = 'none';
     if (hasMain && hasHol) { bg = '#fff1f2'; col = 'var(--red)'; bdr = '1.5px solid var(--accent)'; }
     else if (hasHol) { bg = '#fff1f2'; col = 'var(--red)'; }
