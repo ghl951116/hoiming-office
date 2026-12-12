@@ -390,12 +390,12 @@
     </div>
     <div class="map-hint">라벨을 탭하면 스케줄팀 · 메일링팀 · 비서팀 상세 현황이 열립니다</div>
 
-    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/12 (토)</div>
+    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/13 (일)</div>
     <div class="card-box" id="todayBriefBox" style="margin-bottom:14px;">
-      <div class="item-row"><div><strong>🎨 오늘 일정 · 의재미술관</strong><div class="item-sub">09:30~17:00(입장 마감 16:30) · 성인 2,000원 · 주차 불가</div></div><span class="pill-tag">오늘</span></div>
-      <div class="item-row"><div><strong>📝 어제 할 일 · 우체국, 다이소 샴푸</strong><div class="item-sub">My Tasks에 아직 미완료로 남아 있어요 · 내일 12/13 초과·저녁 봉선동</div></div><span class="pill-tag">미완료</span></div>
-      <div class="item-row"><div><strong>🪙 다음 주 마감 · 업비트·SAS 마일리지</strong><div class="item-sub">12/14 15:00 업비트 만트라 종료 · 12/16 18:00 아시아나 제휴 적립 마감</div></div><span class="pill-tag">D-2</span></div>
-      <div class="item-row"><div><strong>⛅ 나주 빛가람동 날씨 · 구름 조금</strong><div class="item-sub">현재 3°C · 낮 최고 10°C / 최저 3°C · 미세먼지 좋음 · 초미세먼지 보통</div></div><span class="pill-tag">10°/3°</span></div>
+      <div class="item-row"><div><strong>📅 오늘 할 일 · 초과 · 저녁 봉선동</strong><div class="item-sub">My Tasks에 오늘 일정 2건이 잡혀 있어요</div></div><span class="pill-tag">오늘</span></div>
+      <div class="item-row"><div><strong>📝 지난 할 일 · 우체국 · 의재미술관</strong><div class="item-sub">12/11 우체국, 다이소 샴푸 · 12/12 의재미술관 미완료</div></div><span class="pill-tag">미완료</span></div>
+      <div class="item-row"><div><strong>🪙 내일·이번 주 마감 · 에픽·업비트·SAS</strong><div class="item-sub">12/14 에픽 삭제·업비트 만트라(15:00) · 12/16 아시아나 적립(18:00)</div></div><span class="pill-tag">D-1</span></div>
+      <div class="item-row"><div><strong>🌧️ 나주 빛가람동 날씨 · 오후 5시부터 이슬비</strong><div class="item-sub">현재 5°C · 낮 최고 10°C / 최저 5°C · 미세먼지 좋음 · 초미세먼지 보통</div></div><span class="pill-tag">10°/5°</span></div>
     </div>
 
     <div class="sub-heading">지금 본부에서는</div>
@@ -1920,6 +1920,13 @@ const gcalEvents = [
     "kind": "main"
   },
   {
+    "date": "2026-12-17",
+    "title": "목요일 오후 2시 영무",
+    "sub": "Google My Tasks",
+    "tag": "예정",
+    "kind": "main"
+  },
+  {
     "date": "2026-12-18",
     "title": "엄마빠 호두까기",
     "sub": "Google My Tasks",
@@ -2333,7 +2340,7 @@ function renderCalendar() {
     const dayEvts = monthEvts.filter(e => e.date === ds);
     const hasMain = dayEvts.some(e => e.kind === 'main');
     const hasHol = dayEvts.some(e => e.kind === 'holiday');
-    const isToday = (ds === '2026-12-12');
+    const isToday = (ds === '2026-12-13');
     let bg = 'transparent', col = 'var(--ink)', bdr = 'none';
     if (hasMain && hasHol) { bg = '#fff1f2'; col = 'var(--red)'; bdr = '1.5px solid var(--accent)'; }
     else if (hasHol) { bg = '#fff1f2'; col = 'var(--red)'; }
