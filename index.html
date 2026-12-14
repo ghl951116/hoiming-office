@@ -390,12 +390,12 @@
     </div>
     <div class="map-hint">라벨을 탭하면 스케줄팀 · 메일링팀 · 비서팀 상세 현황이 열립니다</div>
 
-    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/14 (월)</div>
+    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/15 (화)</div>
     <div class="card-box" id="todayBriefBox" style="margin-bottom:14px;">
       <div class="item-row"><div><strong>📅 오늘 일정 없음 · 12/16 듄 · 12/17 영무</strong><div class="item-sub">오늘 캘린더·할 일은 비어 있어요 · 지난 할 일 12/12 의재미술관 미완료</div></div><span class="pill-tag">오늘</span></div>
-      <div class="item-row"><div><strong>⏰ 오늘 마감 · 에픽게임즈(09:11) · 업비트 만트라(15:00)</strong><div class="item-sub">에픽은 9시 11분경 자동 삭제 · 업비트 만트라는 오늘 15시 거래지원 종료</div></div><span class="pill-tag">D-Day</span></div>
-      <div class="item-row"><div><strong>💳 ChatGPT Plus 환영 메일 · 추가 결제 없음</strong><div class="item-sub">12/12 29,000원 환불 완료 뒤 12/13 환영 메일 수신 · 실제 활성 여부 확인</div></div><span class="pill-tag">확인</span></div>
-      <div class="item-row"><div><strong>🌦️ 나주 빛가람동 날씨 · 오후 1~6시 이슬비</strong><div class="item-sub">현재 6°C · 낮 최고 9°C / 최저 6°C · 미세먼지 좋음 · 초미세먼지 보통</div></div><span class="pill-tag">9°/6°</span></div>
+      <div class="item-row"><div><strong>✈️ 내일 마감 · 아시아나 제휴 사후 적립(12/16 18:00)</strong><div class="item-sub">SAS(ZGJ9X5) 마일리지는 대한항공 적립 여부 확인 대기 중이에요</div></div><span class="pill-tag">D-1</span></div>
+      <div class="item-row"><div><strong>💳 어제 결제 · 카카오페이 (주)셀버스 2,500원</strong><div class="item-sub">ChatGPT Plus 추가 결제는 없었어요 · 어제 새 메일도 조용했어요</div></div><span class="pill-tag">결제</span></div>
+      <div class="item-row"><div><strong>☁️ 나주 빛가람동 날씨 · 밤 9시부터 이슬비</strong><div class="item-sub">현재 6°C 흐림 · 낮 최고 9°C / 최저 6°C · 미세먼지·초미세먼지 좋음</div></div><span class="pill-tag">9°/6°</span></div>
     </div>
 
     <div class="sub-heading">지금 본부에서는</div>
@@ -2340,7 +2340,7 @@ function renderCalendar() {
     const dayEvts = monthEvts.filter(e => e.date === ds);
     const hasMain = dayEvts.some(e => e.kind === 'main');
     const hasHol = dayEvts.some(e => e.kind === 'holiday');
-    const isToday = (ds === '2026-12-14');
+    const isToday = (ds === '2026-12-15');
     let bg = 'transparent', col = 'var(--ink)', bdr = 'none';
     if (hasMain && hasHol) { bg = '#fff1f2'; col = 'var(--red)'; bdr = '1.5px solid var(--accent)'; }
     else if (hasHol) { bg = '#fff1f2'; col = 'var(--red)'; }
