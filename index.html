@@ -390,12 +390,12 @@
     </div>
     <div class="map-hint">라벨을 탭하면 스케줄팀 · 메일링팀 · 비서팀 상세 현황이 열립니다</div>
 
-    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/16 (수)</div>
+    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/17 (목)</div>
     <div class="card-box" id="todayBriefBox" style="margin-bottom:14px;">
-      <div class="item-row"><div><strong>💳 새벽 결제 · 네이버페이 Apple Services 29,000원</strong><div class="item-sub">01:07 결제(포인트 20,000+머니 9,000) · 해지한 ChatGPT Plus 재결제인지 확인 필요</div></div><span class="pill-tag">확인</span></div>
-      <div class="item-row"><div><strong>📅 오늘 할 일 · 듄 개봉일</strong><div class="item-sub">12/26 진주 엘리프 추가됨 · 내일 14:00 영무 · 지난 할 일 12/12 의재미술관 미완료</div></div><span class="pill-tag">오늘</span></div>
-      <div class="item-row"><div><strong>✈️ 마일리지 · 대한항공 5,458 + 아시아나 14,783</strong><div class="item-sub">SAS +5,124 적립 완료 · 12/18(금) 10:00 본인 몫 통합 전환 안내 예정</div></div><span class="pill-tag">금요일</span></div>
-      <div class="item-row"><div><strong>🌧️ 나주 빛가람동 날씨 · 종일 이슬비·비</strong><div class="item-sub">현재 6°C · 낮 최고 8°C / 최저 6°C · 미세먼지·초미세먼지 좋음 · 우산 챙기세요</div></div><span class="pill-tag">8°/6°</span></div>
+      <div class="item-row"><div><strong>📅 오늘 할 일 · 오후 2시 영무</strong><div class="item-sub">기한 지난 12/12 의재미술관 · 12/16 듄 개봉일 미완료 · 토요일 12/19 엄마빠 호두까기</div></div><span class="pill-tag">오늘</span></div>
+      <div class="item-row"><div><strong>✈️ 대한항공·아시아나 통합 출범일</strong><div class="item-sub">본인 몫 아시아나 14,783마일(1:1 전환 시 총 20,241마일) 전환 안내는 내일(금) 10:00</div></div><span class="pill-tag">내일</span></div>
+      <div class="item-row"><div><strong>💳 결제 확인 · Apple Services 29,000원</strong><div class="item-sub">어제 새벽 네이버페이 결제(ChatGPT 재결제 여부 확인 필요) · (주)셀버스 2,500원(12/14·16)</div></div><span class="pill-tag">확인</span></div>
+      <div class="item-row"><div><strong>🌦️ 나주 빛가람동 날씨 · 오전 이슬비 후 구름</strong><div class="item-sub">현재 6°C(체감 4°C) · 낮 최고 9°C / 최저 3°C · 미세먼지·초미세먼지 좋음</div></div><span class="pill-tag">9°/3°</span></div>
     </div>
 
     <div class="sub-heading">지금 본부에서는</div>
@@ -2368,7 +2368,7 @@ function renderCalendar() {
     const dayEvts = monthEvts.filter(e => e.date === ds);
     const hasMain = dayEvts.some(e => e.kind === 'main');
     const hasHol = dayEvts.some(e => e.kind === 'holiday');
-    const isToday = (ds === '2026-12-16');
+    const isToday = (ds === '2026-12-17');
     let bg = 'transparent', col = 'var(--ink)', bdr = 'none';
     if (hasMain && hasHol) { bg = '#fff1f2'; col = 'var(--red)'; bdr = '1.5px solid var(--accent)'; }
     else if (hasHol) { bg = '#fff1f2'; col = 'var(--red)'; }
