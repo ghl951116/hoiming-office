@@ -390,12 +390,12 @@
     </div>
     <div class="map-hint">라벨을 탭하면 스케줄팀 · 메일링팀 · 비서팀 상세 현황이 열립니다</div>
 
-    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/18 (금)</div>
+    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/19 (토)</div>
     <div class="card-box" id="todayBriefBox" style="margin-bottom:14px;">
-      <div class="item-row"><div><strong>✈️ 오전 10시 · 아시아나 마일리지 전환</strong><div class="item-sub">통합 대한항공 전환 메뉴 확인 후 14,783마일(1:1 → 총 20,241마일) 안내 예정</div></div><span class="pill-tag">10:00</span></div>
-      <div class="item-row"><div><strong>📅 오늘 일정 없음 · 주말 호두까기·청주</strong><div class="item-sub">내일 12/19 엄마빠 호두까기 · 12/20~21 청주 · 지난 할 일 12/12 의재미술관·12/16 듄 미완료</div></div><span class="pill-tag">주말</span></div>
-      <div class="item-row"><div><strong>📧 메일 · 유니클로 1/27 본인인증 도입</strong><div class="item-sub">1인 1계정만 구매 가능해져요 · 어제 (주)셀버스 2,500원 결제(08:39) · 금융투자협회 통지</div></div><span class="pill-tag">메일</span></div>
-      <div class="item-row"><div><strong>☁️ 나주 빛가람동 날씨 · 종일 흐림</strong><div class="item-sub">현재 2°C(체감 3°C) · 낮 최고 8°C / 최저 1°C · 미세먼지·초미세먼지 좋음</div></div><span class="pill-tag">8°/1°</span></div>
+      <div class="item-row"><div><strong>🩰 저녁 7시 · 엄마빠 호두까기 인형</strong><div class="item-sub">국립아시아문화전당 예술극장 극장 1 · 예매번호 2623669575 · S석 H블럭 7열 3·4번</div></div><span class="pill-tag">19:00</span></div>
+      <div class="item-row"><div><strong>✈️ 아시아나 14,783마일 · 통합 전환 대기</strong><div class="item-sub">대한항공 계정 연결·조회 지연 공지 중 · 네이버 간편로그인으로 전환 화면 확인 가능</div></div><span class="pill-tag">대기</span></div>
+      <div class="item-row"><div><strong>📧 메일 · 하츠커피 2,500원·수신동의</strong><div class="item-sub">어제 카카오페이 하츠커피(10,000원 충전) · 토스증권·H.Point 개인정보 안내 · 롯데백화점 수신동의 확인</div></div><span class="pill-tag">메일</span></div>
+      <div class="item-row"><div><strong>☁️ 나주·광주 동구 날씨 · 쌀쌀·구름 많음</strong><div class="item-sub">현재 -1°C(체감 -3°C) · 낮 최고 3~4°C / 최저 -1°C · 미세먼지·초미세먼지 좋음</div></div><span class="pill-tag">4°/-1°</span></div>
     </div>
 
     <div class="sub-heading">지금 본부에서는</div>
@@ -2375,7 +2375,7 @@ function renderCalendar() {
     const dayEvts = monthEvts.filter(e => e.date === ds);
     const hasMain = dayEvts.some(e => e.kind === 'main');
     const hasHol = dayEvts.some(e => e.kind === 'holiday');
-    const isToday = (ds === '2026-12-18');
+    const isToday = (ds === '2026-12-19');
     let bg = 'transparent', col = 'var(--ink)', bdr = 'none';
     if (hasMain && hasHol) { bg = '#fff1f2'; col = 'var(--red)'; bdr = '1.5px solid var(--accent)'; }
     else if (hasHol) { bg = '#fff1f2'; col = 'var(--red)'; }
