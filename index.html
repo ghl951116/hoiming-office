@@ -390,12 +390,12 @@
     </div>
     <div class="map-hint">라벨을 탭하면 스케줄팀 · 메일링팀 · 비서팀 상세 현황이 열립니다</div>
 
-    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/20 (일)</div>
+    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/21 (월)</div>
     <div class="card-box" id="todayBriefBox" style="margin-bottom:14px;">
-      <div class="item-row"><div><strong>🚅 오늘~내일 (12/20·21) · 청주</strong><div class="item-sub">Google My Tasks · 어젯밤 듄 개봉일·엄마빠 호두까기 완료 처리됨</div></div><span class="pill-tag">오늘·내일</span></div>
-      <div class="item-row"><div><strong>✈️ 아시아나 14,783마일 · 통합 전환 대기</strong><div class="item-sub">대한항공 계정 연결·조회 지연 공지 중 · 네이버 간편로그인으로 전환 화면 확인 가능</div></div><span class="pill-tag">대기</span></div>
-      <div class="item-row"><div><strong>📧 메일 · 알라딘 수신 동의 안내</strong><div class="item-sub">어제 17:21 프로모션함 · 2013-02-08 광고성 정보 수신 동의 내역 법정 안내</div></div><span class="pill-tag">메일</span></div>
-      <div class="item-row"><div><strong>☁️ 나주·청주 날씨 · 구름 많고 쌀쌀</strong><div class="item-sub">나주 -2°C(체감 -6°C), 5°/-3° · 청주 -5°C, 3°/-5° · 미세먼지 좋음</div></div><span class="pill-tag">5°/-3°</span></div>
+      <div class="item-row"><div><strong>🚅 오늘 (12/21) · 청주 일정</strong><div class="item-sub">Google My Tasks · 이번 주 12/25(금) 4시 악뮤 콘서트 · 12/26(토) 진주 엘리프</div></div><span class="pill-tag">오늘</span></div>
+      <div class="item-row"><div><strong>🛡️ YBM 북스 개인정보 이전 거부 · ~12/24(목)</strong><div class="item-sub">거부 원치 않으시면 12/24 18:00까지 lawybm@ybm.co.kr 회신 필요</div></div><span class="pill-tag">~12/24</span></div>
+      <div class="item-row"><div><strong>🔐 보안·마일리지 · Light Wars AR · 아시아나 14,783마일</strong><div class="item-sub">어제 14:00 Google 로그인 알림(Light Wars AR) · 아시아나 전환 화면 확인 대기</div></div><span class="pill-tag">확인</span></div>
+      <div class="item-row"><div><strong>☀️ 나주·청주 날씨 · 맑고 쌀쌀</strong><div class="item-sub">나주 -4°C(체감 -5°C), 6°/-4° · 청주 -5°C, 4°/-6° · 미세먼지 좋음~보통</div></div><span class="pill-tag">6°/-4°</span></div>
     </div>
 
     <div class="sub-heading">지금 본부에서는</div>
@@ -2375,7 +2375,7 @@ function renderCalendar() {
     const dayEvts = monthEvts.filter(e => e.date === ds);
     const hasMain = dayEvts.some(e => e.kind === 'main');
     const hasHol = dayEvts.some(e => e.kind === 'holiday');
-    const isToday = (ds === '2026-12-20');
+    const isToday = (ds === '2026-12-21');
     let bg = 'transparent', col = 'var(--ink)', bdr = 'none';
     if (hasMain && hasHol) { bg = '#fff1f2'; col = 'var(--red)'; bdr = '1.5px solid var(--accent)'; }
     else if (hasHol) { bg = '#fff1f2'; col = 'var(--red)'; }
