@@ -390,12 +390,12 @@
     </div>
     <div class="map-hint">라벨을 탭하면 스케줄팀 · 메일링팀 · 비서팀 상세 현황이 열립니다</div>
 
-    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/23 (수)</div>
+    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/24 (목)</div>
     <div class="card-box" id="todayBriefBox" style="margin-bottom:14px;">
-      <div class="item-row"><div><strong>🛡️ YBM 북스 개인정보 이전 거부 · 내일 마감 (~12/24 18:00)</strong><div class="item-sub">거부 원하시면 내일까지 lawybm@ybm.co.kr 회신 · 초안 바로 작성 가능</div></div><span class="pill-tag">D-1</span></div>
-      <div class="item-row"><div><strong>📅 오늘 일정 없음 · 내일 12/24(목) 5시 속눈썹펌</strong><div class="item-sub">12/25(금) 4시 악뮤 콘서트 · 기한 지난 의재미술관(12/12) 미완료</div></div><span class="pill-tag">내일</span></div>
-      <div class="item-row"><div><strong>🛍️ W컨셉 1,154P 소멸 예정 (~12/25) · 새 기기 로그인</strong><div class="item-sub">보유 7,286P 중 1,154P · 어젯밤 20:47 iOS Safari 로그인 알림</div></div><span class="pill-tag">~12/25</span></div>
-      <div class="item-row"><div><strong>☁️ 나주 날씨 · 종일 흐림</strong><div class="item-sub">현재 0°C(체감 0°C), 최고 9°C / 최저 0°C · 미세·초미세먼지 보통</div></div><span class="pill-tag">9°/0°</span></div>
+      <div class="item-row"><div><strong>✨ 오늘 17:00 속눈썹펌 · 크리스마스 이브</strong><div class="item-sub">내일 12/25(금) 4시 악뮤 콘서트 · 기한 지난 의재미술관(12/12) 미완료</div></div><span class="pill-tag">오늘</span></div>
+      <div class="item-row"><div><strong>🛡️ YBM 북스 개인정보 이전 거부 · 오늘 18:00 마감</strong><div class="item-sub">거부 원하시면 오늘 18시까지 lawybm@ybm.co.kr 회신 필요</div></div><span class="pill-tag">D-DAY</span></div>
+      <div class="item-row"><div><strong>🛍️ W컨셉 1,154P 내일(12/25) 소멸</strong><div class="item-sub">보유 7,286P 중 1,154P · 어제 메일: KB부동산·오늘의집 개인정보 안내</div></div><span class="pill-tag">D-1</span></div>
+      <div class="item-row"><div><strong>☁️ 나주 날씨 · 포근하고 밤부터 이슬비</strong><div class="item-sub">현재 3°C, 최고 12°C / 최저 3°C · 21시경 이슬비 · 미세 좋음·초미세 보통</div></div><span class="pill-tag">12°/3°</span></div>
     </div>
 
     <div class="sub-heading">지금 본부에서는</div>
@@ -2375,7 +2375,7 @@ function renderCalendar() {
     const dayEvts = monthEvts.filter(e => e.date === ds);
     const hasMain = dayEvts.some(e => e.kind === 'main');
     const hasHol = dayEvts.some(e => e.kind === 'holiday');
-    const isToday = (ds === '2026-12-23');
+    const isToday = (ds === '2026-12-24');
     let bg = 'transparent', col = 'var(--ink)', bdr = 'none';
     if (hasMain && hasHol) { bg = '#fff1f2'; col = 'var(--red)'; bdr = '1.5px solid var(--accent)'; }
     else if (hasHol) { bg = '#fff1f2'; col = 'var(--red)'; }
