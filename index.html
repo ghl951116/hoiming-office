@@ -390,12 +390,12 @@
     </div>
     <div class="map-hint">라벨을 탭하면 스케줄팀 · 메일링팀 · 비서팀 상세 현황이 열립니다</div>
 
-    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/25 (금)</div>
+    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/26 (토)</div>
     <div class="card-box" id="todayBriefBox" style="margin-bottom:14px;">
-      <div class="item-row"><div><strong>🎶 오늘 16:00 악뮤 콘서트 · 메리 크리스마스</strong><div class="item-sub">어제 5시 속눈썹펌 완료 · 기한 지난 의재미술관(12/12) 미완료</div></div><span class="pill-tag">오늘</span></div>
-      <div class="item-row"><div><strong>🛍️ W컨셉 1,154P 오늘 소멸</strong><div class="item-sub">보유 7,286P 중 1,154P · 자정 전 사용 확인</div></div><span class="pill-tag">D-DAY</span></div>
-      <div class="item-row"><div><strong>📬 어제 메일·결제 · 셀버스 2,500원 · 배민/스타벅스</strong><div class="item-sub">카카오페이 (주)셀버스 2,500원 · 배민·스타벅스 약관, 올리브영·대한상의 개인정보 안내</div></div><span class="pill-tag">메일</span></div>
-      <div class="item-row"><div><strong>💨 나주 날씨 · 강풍·쌀쌀 (내일 눈 예보)</strong><div class="item-sub">현재 4°C(체감 2°C), 7°/-2° · 오후 바람 강하고 14~15시 이슬비/눈발 가능</div></div><span class="pill-tag">7°/-2°</span></div>
+      <div class="item-row"><div><strong>🗓️ 오늘 예정된 일정 없음</strong><div class="item-sub">어제 악뮤 콘서트 · 기한 지난 의재미술관(12/12) 미완료 상태</div></div><span class="pill-tag">여유</span></div>
+      <div class="item-row"><div><strong>📬 어제 새 메일 1건 · Netflix</strong><div class="item-sub">《천천히 강렬하게》 시청 평가 안내(프로모션) · 결제·보안 알림 없음</div></div><span class="pill-tag">메일</span></div>
+      <div class="item-row"><div><strong>❄️ 나주 날씨 · 눈·종일 영하권 한파</strong><div class="item-sub">현재 -5°C(체감 -11°C), 최고 -1°C / 최저 -5°C · 19~20시 눈 · 미세·초미세 좋음</div></div><span class="pill-tag">-1°/-5°</span></div>
+      <div class="item-row"><div><strong>📅 다가오는 연말 일정</strong><div class="item-sub">12/30 18시~1/3 대한상의 전산 중단 · 12/31 섣달 그믐날 · 1/1 새해첫날</div></div><span class="pill-tag">연말</span></div>
     </div>
 
     <div class="sub-heading">지금 본부에서는</div>
@@ -2375,7 +2375,7 @@ function renderCalendar() {
     const dayEvts = monthEvts.filter(e => e.date === ds);
     const hasMain = dayEvts.some(e => e.kind === 'main');
     const hasHol = dayEvts.some(e => e.kind === 'holiday');
-    const isToday = (ds === '2026-12-25');
+    const isToday = (ds === '2026-12-26');
     let bg = 'transparent', col = 'var(--ink)', bdr = 'none';
     if (hasMain && hasHol) { bg = '#fff1f2'; col = 'var(--red)'; bdr = '1.5px solid var(--accent)'; }
     else if (hasHol) { bg = '#fff1f2'; col = 'var(--red)'; }
