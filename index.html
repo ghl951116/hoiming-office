@@ -390,11 +390,11 @@
     </div>
     <div class="map-hint">라벨을 탭하면 스케줄팀 · 메일링팀 · 비서팀 상세 현황이 열립니다</div>
 
-    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/26 (토)</div>
+    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 12/27 (일)</div>
     <div class="card-box" id="todayBriefBox" style="margin-bottom:14px;">
-      <div class="item-row"><div><strong>🗓️ 오늘 예정된 일정 없음</strong><div class="item-sub">어제 악뮤 콘서트 · 기한 지난 의재미술관(12/12) 미완료 상태</div></div><span class="pill-tag">여유</span></div>
-      <div class="item-row"><div><strong>📬 어제 새 메일 1건 · Netflix</strong><div class="item-sub">《천천히 강렬하게》 시청 평가 안내(프로모션) · 결제·보안 알림 없음</div></div><span class="pill-tag">메일</span></div>
-      <div class="item-row"><div><strong>❄️ 나주 날씨 · 눈·종일 영하권 한파</strong><div class="item-sub">현재 -5°C(체감 -11°C), 최고 -1°C / 최저 -5°C · 19~20시 눈 · 미세·초미세 좋음</div></div><span class="pill-tag">-1°/-5°</span></div>
+      <div class="item-row"><div><strong>🗓️ 오늘 예정된 일정 없음</strong><div class="item-sub">기한 지난 악뮤 콘서트(12/25)·의재미술관(12/12) 미완료 · 집 계약 만료 D-90</div></div><span class="pill-tag">여유</span></div>
+      <div class="item-row"><div><strong>📬 어제 새 메일 2건 · 케이뱅크·키움증권</strong><div class="item-sub">케이뱅크 오픈뱅킹 약관 개정(1/31 시행) · 키움증권 금감원 사칭 투자 주의 안내</div></div><span class="pill-tag">메일</span></div>
+      <div class="item-row"><div><strong>❄️ 나주 날씨 · 아침 -7°C·오전 눈발 가능</strong><div class="item-sub">현재 -7°C, 최고 1°C / 최저 -7°C · 미세 6·초미세 4 모두 좋음 (내일 7°/0°)</div></div><span class="pill-tag">1°/-7°</span></div>
       <div class="item-row"><div><strong>📅 다가오는 연말 일정</strong><div class="item-sub">12/30 18시~1/3 대한상의 전산 중단 · 12/31 섣달 그믐날 · 1/1 새해첫날</div></div><span class="pill-tag">연말</span></div>
     </div>
 
@@ -2375,7 +2375,7 @@ function renderCalendar() {
     const dayEvts = monthEvts.filter(e => e.date === ds);
     const hasMain = dayEvts.some(e => e.kind === 'main');
     const hasHol = dayEvts.some(e => e.kind === 'holiday');
-    const isToday = (ds === '2026-12-26');
+    const isToday = (ds === '2026-12-27');
     let bg = 'transparent', col = 'var(--ink)', bdr = 'none';
     if (hasMain && hasHol) { bg = '#fff1f2'; col = 'var(--red)'; bdr = '1.5px solid var(--accent)'; }
     else if (hasHol) { bg = '#fff1f2'; col = 'var(--red)'; }
