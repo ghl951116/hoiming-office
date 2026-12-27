@@ -571,7 +571,7 @@ const rooms = {
   wellness: {
     title: '🌿 웰니스팀 · 운동 & 이용권',
     items: [
-      ['🏋️ 중흥오투스파 · 헬스+사우나', '12/1~12/31 · 70,000원 (목표 8회 이상 · 12/29 화요일 정기휴무)'],
+      ['🏋️ 중흥오투스파 · 헬스+사우나', '12/1~12/31 · 70,000원 (목표 8회 이상 · 12/29 화요일 정기휴무 · 12/30 수요일 휴장)'],
       ['📋 출석 · 운동 일지', '상단 [🌿 웰니스팀] 탭에서 날짜를 눌러 예정일 선택과 운동 시간·메모를 기록할 수 있어요']
     ]
   },
@@ -1990,6 +1990,13 @@ const gcalEvents = [
     "kind": "holiday"
   },
   {
+    "date": "2026-12-30",
+    "title": "사우나·헬스장 휴장",
+    "sub": "Google My Tasks",
+    "tag": "예정",
+    "kind": "main"
+  },
+  {
     "date": "2026-12-31",
     "title": "섣달 그믐날",
     "sub": "공휴일 · 기념일",
@@ -3072,13 +3079,13 @@ function renderWorkoutCard() {
       end: '2026-12-31',
       fee: 70000,
       goal: 8,
-      closed: '2026-12-29'
+      closed: ['2026-12-29', '2026-12-30']
     };
     const logs = getWorkoutLogs();
     const plans = getWorkoutPlans();
     const kw = /오투|헬스|운동|사우나|스파|PT|필라테스|요가|러닝|수영|짐/i;
     const calHits = (typeof gcalEvents !== 'undefined' ? gcalEvents : []).filter(function(e) {
-      return e.date >= pass.start && e.date <= pass.end && kw.test(e.title || '') && !/결제/.test(e.title || '');
+      return e.date >= pass.start && e.date <= pass.end && kw.test(e.title || '') && !/결제|휴장|휴무/.test(e.title || '');
     });
     calHits.forEach(function(e) {
       if (!logs[e.date]) {
@@ -3109,7 +3116,7 @@ function renderWorkoutCard() {
       const ds = '2026-12-' + dd;
       const entry = logs[ds];
       const isChecked = !!entry;
-      const isClosed = (ds === pass.closed);
+      const isClosed = pass.closed.indexOf(ds) !== -1;
       const isPlanned = !!plans[ds];
       let bg = '#faf5ec';
       let border = '1px solid #e7dccb';
@@ -3143,7 +3150,7 @@ function renderWorkoutCard() {
           const dt = new Date(d + 'T00:00:00+09:00');
           return d.slice(5).replace('-', '/') + '(' + dayNames[dt.getDay()] + ')';
         }).join(', ')
-      : '날짜를 눌러 예정일(점선)을 직접 고를 수 있어요 · 12/29(화) 휴무';
+      : '날짜를 눌러 예정일(점선)을 직접 고를 수 있어요 · 12/29(화)·12/30(수) 휴무';
 
     const logListHtml = sortedDates.length
       ? sortedDates.slice().reverse().map(function(d) {
