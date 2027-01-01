@@ -390,12 +390,12 @@
     </div>
     <div class="map-hint">라벨을 탭하면 스케줄팀 · 메일링팀 · 비서팀 상세 현황이 열립니다</div>
 
-    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 1/1 (금)</div>
+    <div class="sub-heading" id="todayBriefHeading">☀️ 오늘의 브리핑 · 1/2 (토)</div>
     <div class="card-box" id="todayBriefBox" style="margin-bottom:14px;">
-      <div class="item-row"><div><strong>🗓️ 새해첫날 · 아르크씨엘 시간 변경</strong><div class="item-sub">내일(1/2 토) 1시 아르크씨엘(3시→1시) · 미완료: 4:30 네일(12/31)·의재미술관·집 계약 D-85</div></div><span class="pill-tag">일정</span></div>
-      <div class="item-row"><div><strong>🏦 카카오뱅크 AI 목표적금 메일 도착</strong><div class="item-sub">약관·상품설명서(PDF 6건) + 보안 계약서(생년월일 6자리) · 06:33 수신</div></div><span class="pill-tag">금융</span></div>
-      <div class="item-row"><div><strong>📬 새해 첫 메일 · 스타벅스 약관 안내</strong><div class="item-sub">스타벅스 약관 개정·유니버스 클럽 폐지 · 올리브영 14,000원(12/31) · 대한상의 중단(~1/3)</div></div><span class="pill-tag">안내</span></div>
-      <div class="item-row"><div><strong>🌬️ 나주 날씨 · 강풍 -4°C (체감 -14°C)</strong><div class="item-sub">최고 0°C / 최저 -5°C · 저녁 눈발 가능 · 미세 10·초미세 3 좋음 (내일 3°/-2°)</div></div><span class="pill-tag">0°/-5°</span></div>
+      <div class="item-row"><div><strong>🗓️ 오늘 1시 아르크씨엘</strong><div class="item-sub">13시쯤 눈 예보(30%·바람 강함) · 다가오는 일정: 엄마 생신 D-10(1/12)</div></div><span class="pill-tag">일정</span></div>
+      <div class="item-row"><div><strong>📋 남은 할 일 3건</strong><div class="item-sub">4:30 네일(12/31)·의재미술관(12/12 지남)·집 계약 만료 D-84(3/27)</div></div><span class="pill-tag">할일</span></div>
+      <div class="item-row"><div><strong>📬 새 메일 · 내일 마감 2건</strong><div class="item-sub">업비트 4분기 예치금 이용료 지급(연 2.1%·어제 14:44) · 무신사/29CM 약관·대한상의(~1/3)</div></div><span class="pill-tag">안내</span></div>
+      <div class="item-row"><div><strong>🌨️ 나주 날씨 · 흐림 0°C (체감 -6°C)</strong><div class="item-sub">최고 3°C / 최저 -2°C · 13시경 눈(30%) · 미세 16·초미세 6 좋음</div></div><span class="pill-tag">3°/-2°</span></div>
     </div>
 
     <div class="sub-heading">지금 본부에서는</div>
@@ -2389,7 +2389,7 @@ function renderCalendar() {
     const dayEvts = monthEvts.filter(e => e.date === ds);
     const hasMain = dayEvts.some(e => e.kind === 'main');
     const hasHol = dayEvts.some(e => e.kind === 'holiday');
-    const isToday = (ds === '2027-01-01');
+    const isToday = (ds === '2027-01-02');
     let bg = 'transparent', col = 'var(--ink)', bdr = 'none';
     if (hasMain && hasHol) { bg = '#fff1f2'; col = 'var(--red)'; bdr = '1.5px solid var(--accent)'; }
     else if (hasHol) { bg = '#fff1f2'; col = 'var(--red)'; }
